@@ -1,8 +1,8 @@
 title: Esperando al Pródigo
 description: Un lugar para las madres que esperan el regreso de sus hijos.
 lang: es_ES
-# Mientras no haya dominio propio. Al conectar el dominio: url: "https://esperandoalprodigo.com"
-url: "https://esperandoalprodigo.github.io"
+# Dominio propio conectado el 2 de diciembre de 2026.
+url: "https://esperandoalprodigo.com"
 baseurl: ""
 timezone: Europe/Madrid
 permalink: /entradas/:title/
