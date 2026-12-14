@@ -2,5 +2,5 @@
 {% unless bloques_usados contains clave %}{% include bloque.html b=b %}{% endunless %}
 {% endfor %}
 {% if page.oracion and p != "M2" %}<div class="b-oracion"><p class="h">Oremos</p><p>{{ page.oracion }}</p></div>{% endif %}
-{% if page.pregunta and p != "M2" %}<div class="b-pregunta"><span class="q" aria-hidden="true">?</span><p>{{ page.pregunta }}</p></div>{% endif %}
+{% if page.pregunta and p != "M2" %}{% include piezas/pregunta.html t=page.pregunta %}{% endif %}
 {% unless sin_compartir %}{% include compartir.html %}{% endunless %}

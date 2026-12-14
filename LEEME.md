@@ -1,3 +1,7 @@
+# Web Esperando al Pródigo · v29 (15 de diciembre de 2026)
+
+Igual que la v28. El bloque «Para pensar» (la pregunta de las entradas y los bloques de pregunta dentro del texto) usa el diseño aprobado en Instagram, la opción v5 B: el signo «?» dibujado con el trazo del arco y la llama como punto, grande y en rosa detrás del texto; la etiqueta «Para pensar», la pregunta en la letra de los títulos y la raya terracota. Sustituye al «?» escrito, que se había quedado en la web.
+
 # Web Esperando al Pródigo · v28 (14 de diciembre de 2026)
 
 Igual que la v27. La web se actualiza sola justo después de medianoche (00:03, hora de Madrid), así que las entradas y las preguntas del catecismo salen desde las 00:00 de su día. GitHub puede retrasar estas actualizaciones unos minutos. Se mantiene una segunda actualización de respaldo a las 6:17 (7:17 en verano).
