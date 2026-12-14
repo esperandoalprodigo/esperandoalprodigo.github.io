@@ -1,0 +1,20 @@
+# Grupos de preguntas para la página «Por temas» del catecismo. Es una agrupación orientativa y se puede cambiar en el panel.
+temas:
+  - tema: Dios y su Palabra
+    desde: 1
+    hasta: 11
+  - tema: La caída y el pecado
+    desde: 12
+    hasta: 18
+  - tema: El Redentor
+    desde: 19
+    hasta: 27
+  - tema: La salvación y la vida eterna
+    desde: 28
+    hasta: 39
+  - tema: La ley de Dios
+    desde: 40
+    hasta: 67
+  - tema: Fe, arrepentimiento y medios de gracia
+    desde: 68
+    hasta: 82

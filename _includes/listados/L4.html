@@ -1,0 +1,5 @@
+{%- assign meses_g = lista | group_by_exp: "x", "x.date | date: '%Y-%m'" -%}
+{% for g in meses_g %}{%- assign y = g.name | slice: 0, 4 -%}{%- assign mi = g.name | slice: 5, 2 | plus: 0 | minus: 1 -%}
+<section class="month"><h2>{{ site.data.meses[mi] }} de {{ y }} <span class="cnt">{{ g.items.size }} {% if g.items.size == 1 %}entrada{% else %}entradas{% endif %}</span></h2>
+<ol class="rows">{% for c in g.items %}{% include piezas/fila.html e=c %}{% endfor %}</ol></section>
+{% endfor %}

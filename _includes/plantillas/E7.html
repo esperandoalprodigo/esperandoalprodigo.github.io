@@ -1,0 +1,11 @@
+{%- assign tp = site.data.tipos[page.tipo] -%}
+<div class="v4"><div class="wrap pad"><div class="e7">
+<div class="e7-sym">{% include simbolo.html %}</div>
+<p class="crumbs ctr"><a href="{{ '/entradas/' | relative_url }}">Entradas</a>{% if tp %} / <a href="{{ tp.url | relative_url }}">{{ tp.plural }}</a>{% endif %}</p>
+<p class="lab ctr">oración</p>
+<h1 class="ctr">{{ page.title }}</h1>
+<p class="dato m0 ctr">{% include piezas/fecha.html d=page.date %}</p>
+{% include piezas/verso.html clase="ctr" %}
+<div class="e7-body">{% include partes/texto.html %}<p class="amen">Amén.</p></div>
+<div class="read mx">{% include bloques.html %}</div>
+</div></div></div>

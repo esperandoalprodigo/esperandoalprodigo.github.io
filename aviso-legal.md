@@ -5,8 +5,9 @@ permalink: /aviso-legal/
 actualizado: "15 de diciembre de 2026"
 sitemap: false
 ---
-**Titular de la web:** {{ site.data.ajustes.titular }}
+**Titular de la web:** {{ site.data.ajustes.titular }}<br>
 **Contacto:** {{ site.data.ajustes.correo }}
+{: .datos}
 
 **Qué es esta web.** Esperando al Pródigo es un blog personal, sin ánimo de lucro, que publica meditaciones, reflexiones, textos bíblicos y testimonios. No vende productos ni servicios y no contiene publicidad.
 

@@ -1,0 +1,6 @@
+{%- assign tp = site.data.tipos[page.tipo] -%}
+<div class="v4"><div class="wrap pad">
+<p class="crumbs e2-cr"><a href="{{ '/entradas/' | relative_url }}">Entradas</a>{% if tp %} / <a href="{{ tp.url | relative_url }}">{{ tp.plural }}</a>{% endif %}</p>
+{% if page.versiculo and page.versiculo != "" %}<div class="e2-band"><p>{{ page.versiculo }}</p>{% if page.cita %}<cite>{{ page.cita }} · RVR1960</cite>{% endif %}</div>{% endif %}
+<div class="read mx">{% include piezas/cab.html sinmigas=true %}{% if page.resumen %}<p class="lede">{{ page.resumen }}</p>{% endif %}{% include piezas/texto.html %}{% include bloques.html %}</div>
+</div></div>

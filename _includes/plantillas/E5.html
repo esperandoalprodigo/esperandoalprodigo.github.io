@@ -1,0 +1,14 @@
+{%- assign fotos = "" | split: "" -%}{%- if page.imagen and page.imagen != "" -%}{%- assign fotos = fotos | push: page.imagen -%}{%- endif -%}
+{%- for f in page.fotos -%}{%- if f and f != "" -%}{%- assign fotos = fotos | push: f -%}{%- endif -%}{%- endfor -%}
+<div class="v4"><div class="wrap pad">
+<div class="read mx">{% include piezas/cab.html %}</div>
+{%- if fotos.size == 1 -%}
+<figure class="e1-img"><img src="{{ fotos[0] | relative_url }}" alt="{{ page.imagen_alt | default: '' | escape }}"></figure>
+{%- elsif fotos.size > 1 and fotos.size <= 4 -%}
+<div class="e5-grid n{{ fotos.size }}">{% for f in fotos %}<img src="{{ f | relative_url }}" alt="" loading="lazy">{% endfor %}</div>
+{%- elsif fotos.size > 4 -%}
+<div class="slider e5-slider" data-slider><div class="slides" tabindex="0" aria-label="Fotos de la entrada">{% for f in fotos %}<figure class="slide"><img src="{{ f | relative_url }}" alt="" loading="lazy"><figcaption>{{ forloop.index }} de {{ fotos.size }}</figcaption></figure>{% endfor %}</div>
+<div class="sl-ctrl"><button type="button" class="sl-btn" data-prev aria-label="Foto anterior">←</button><div class="dots" aria-hidden="true"></div><button type="button" class="sl-btn" data-next aria-label="Foto siguiente">→</button></div></div>
+{%- endif -%}
+<div class="read mx">{% include piezas/verso.html %}{% include piezas/texto.html %}{% include bloques.html %}</div>
+</div></div>

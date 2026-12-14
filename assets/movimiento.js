@@ -2,15 +2,15 @@
    (pasa en algunos navegadores internos), muestra el enlace para copiarlo a mano. */
 function copiarEnlace(boton) {
   var enlace = boton.dataset.enlace;
-  var aviso = boton.parentNode.querySelector('.compartir-aviso');
+  var aviso = (boton.closest('.compartir, .c-acc-b') || boton.parentNode).querySelector('.compartir-aviso');
   function hecho() { boton.textContent = 'Enlace copiado'; if (aviso) aviso.textContent = 'Enlace copiado'; }
   function aMano() {
-    var campo = boton.parentNode.querySelector('.compartir-campo');
+    var campo = (boton.closest('.compartir, .c-acc-b') || boton.parentNode).querySelector('.compartir-campo');
     if (!campo) {
       campo = document.createElement('input');
       campo.className = 'compartir-campo'; campo.readOnly = true; campo.value = enlace;
       campo.setAttribute('aria-label', 'Enlace de esta entrada');
-      boton.parentNode.appendChild(campo);
+      (boton.closest('.compartir, .c-acc-b') || boton.parentNode).appendChild(campo);
     }
     campo.focus(); campo.select();
     try { if (document.execCommand('copy')) { hecho(); return; } } catch (e) {}

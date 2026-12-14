@@ -2,7 +2,7 @@
 title: De muerte a vida
 date: '2027-01-04'
 tipo: reflexion
-plantilla: R1
+plantilla: auto
 resumen: 'Este padre ejemplar no solo perdona a su hijo: lo restaura.'
 bloques:
 - tipo: versiculo

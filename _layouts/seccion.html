@@ -2,10 +2,14 @@
 layout: default
 ---
 {% assign t = site.data.tipos[page.tipo] %}
-<header class="envoltura cab-pagina"><p class="etiqueta">Sección</p><h1>{{ page.title }}</h1>{% if page.resumen %}<p class="entradilla">{{ page.resumen }}</p>{% endif %}</header>
+<header class="envoltura cab-pagina"><p class="etiqueta">{% if page.clave == "archivo" %}Archivo{% else %}Sección{% endif %}</p><h1>{{ page.title }}</h1>{% if page.resumen %}<p class="entradilla">{{ page.resumen }}</p>{% endif %}</header>
 {% if page.tipo %}{% assign lista = site.posts | where: "tipo", page.tipo %}{% else %}{% assign lista = site.posts %}{% endif %}
+{%- assign clave_l = page.clave | default: page.tipo | default: "entradas" -%}
+{%- include elegir-listado.html clave=clave_l lista=lista -%}
 <div class="envoltura">
-  {% if page.tipo == nil %}<nav class="filtros" aria-label="Secciones">{% for x in site.data.tipos %}<a href="{{ x[1].url | relative_url }}">{{ x[1].plural }}</a>{% endfor %}<a href="{{ '/catecismo/' | relative_url }}">Catecismo</a></nav>{% endif %}
-  {% if lista.size > 0 %}<div class="rejilla">{% for e in lista %}{% include tarjeta.html e=e %}{% endfor %}</div>
+  {% if page.tipo == nil and lst != "L7" %}<nav class="filtros" aria-label="Secciones">{% for x in site.data.tipos %}<a href="{{ x[1].url | relative_url }}">{{ x[1].plural }}</a>{% endfor %}<a href="{{ '/catecismo/' | relative_url }}">Catecismo</a>{% if page.clave != "archivo" %}<a href="{{ '/archivo/' | relative_url }}">Por meses</a>{% else %}<a href="{{ '/entradas/' | relative_url }}">Todas</a>{% endif %}</nav>{% endif %}
+  {% if lista.size > 0 %}
+    {% if lst == "actual" %}<div class="rejilla">{% for e in lista %}{% include tarjeta.html e=e %}{% endfor %}</div>
+    {% else %}{%- assign archivo_l = "listados/" | append: lst | append: ".html" -%}<div class="v4">{% include {{ archivo_l }} %}</div>{% endif %}
   {% else %}<p>Todavía no hay entradas en esta sección.</p>{% endif %}
 </div>

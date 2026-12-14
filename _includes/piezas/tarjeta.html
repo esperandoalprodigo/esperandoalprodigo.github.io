@@ -1,0 +1,6 @@
+{%- assign c = include.e -%}
+<article class="card{% if include.feature %} feature{% endif %}" data-cat="{{ c.tipo }}">
+{% include piezas/visual.html e=c eager=include.feature %}
+<div class="cb"><span class="lab">{{ site.data.tipos[c.tipo].nombre | downcase }}</span><h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>{% if c.resumen %}<p>{{ c.resumen }}</p>{% endif %}
+<span class="dato">{% include piezas/fecha.html d=c.date %}</span></div>
+</article>

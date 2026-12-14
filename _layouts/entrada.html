@@ -2,8 +2,8 @@
 layout: default
 ---
 {% assign tipo = site.data.tipos[page.tipo] %}
-{% assign p = page.plantilla %}
-{% if p == nil or p == "" or p == "auto" %}{% assign p = tipo.defecto | default: "R1" %}{% endif %}
+{%- assign palabras_e = content | strip_html | number_of_words -%}
+{%- include elegir-plantilla.html e=page palabras=palabras_e -%}
 {% assign archivo = "plantillas/" | append: p | append: ".html" %}
 {% if page.ejemplo %}<p class="aviso-ejemplo estrecho">Entrada de ejemplo. Bórrala desde el panel cuando publiques las tuyas.</p>{% endif %}
 <article class="entrada plantilla-{{ p }}">

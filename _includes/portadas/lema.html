@@ -1,0 +1,3 @@
+{%- assign aj = site.data.ajustes -%}
+{% if aj.versiculo_portada and aj.versiculo_portada != "" %}<p class="i-lema{% if include.sm %} sm{% endif %}">{{ aj.versiculo_portada }}</p><p class="i-ref">{{ aj.lema_cita }} · RVR1960</p>{% endif %}
+{% unless include.sinlede %}<p class="lede">{{ aj.lema }}{% if aj.bienvenida and aj.bienvenida != "" %} {{ aj.bienvenida }}{% endif %}</p>{% endunless %}

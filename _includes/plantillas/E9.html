@@ -1,0 +1,8 @@
+{%- assign tf = false -%}{%- if page.imagen and page.imagen != "" -%}{%- assign tf = true -%}{%- endif -%}{%- assign tp = site.data.tipos[page.tipo] -%}
+<div class="v4"><div class="wrap pad">
+<p class="crumbs e2-cr"><a href="{{ '/entradas/' | relative_url }}">Entradas</a>{% if tp %} / <a href="{{ tp.url | relative_url }}">{{ tp.plural }}</a>{% endif %}</p>
+<div class="e9-pic{% if tf %} has{% endif %}"{% if tf %} style="background-image:url('{{ page.imagen | relative_url }}')"{% endif %}>
+<div class="e9-in"><p class="lab">{{ tp.nombre | downcase }}</p><h1 class="visualmente-oculto">{{ page.title }}</h1><div class="e9-text">{% include partes/texto.html %}</div>{% if page.cita %}<p class="e9-ref">{{ page.cita }}</p>{% endif %}</div></div>
+<p class="dato ctr">{% include piezas/fecha.html d=page.date %}</p>
+<div class="read mx">{% include bloques.html %}</div>
+</div></div>

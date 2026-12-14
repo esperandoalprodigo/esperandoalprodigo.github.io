@@ -1,0 +1,12 @@
+<div class="v4"><div class="wrap pad"><div class="read mx">
+<p class="crumbs"><a href="{{ '/catecismo/' | relative_url }}">Catecismo</a> / Pregunta {{ include.n }}</p>
+<p class="kicker">pregunta {{ include.n }} · para leer en voz alta</p>
+<div class="chat"><div class="bub q"><span class="who">Pregunta</span><h1>{{ include.q.pregunta }}</h1></div>
+<div class="bub a"><span class="who">Respuesta</span><p>{{ include.q.respuesta | enlazar_citas }}</p></div></div>
+<p class="tag-note">Uno lee la pregunta y otro responde. Después, cambiad los papeles.</p>
+{% assign pasajes = include.q.respuesta | citas_de %}{% capture versos %}{% for ps in pasajes %}{% assign t = site.data.versiculos[ps] %}{% if t and t != "" %}<blockquote class="versiculo"><p>{{ t | escape }}</p><span class="ref">{{ ps }} · RVR1960</span></blockquote>{% endif %}{% endfor %}{% endcapture %}{% assign versos = versos | strip %}
+{% if versos != "" %}<section class="c-citados">{{ versos }}</section>{% endif %}
+<p class="c-credito">Catecismo de Spurgeon · © Chapel Library</p>
+{% include catecismo/explicacion.html %}
+{% include bloques.html %}
+</div></div></div>

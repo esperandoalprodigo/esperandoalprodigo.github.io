@@ -1,0 +1,8 @@
+<div class="v4"><div class="wrap pad"><div class="read mx">
+<div class="ctr">{% include portadas/h1.html %}{% include portadas/lema.html sm=true %}</div>
+<div class="sec"><h2 class="sr">Últimas entradas</h2>
+{% if posts.size > 0 %}<ol class="rows">{% for c in posts limit:10 %}{% include piezas/fila.html e=c res=true %}{% endfor %}</ol>
+<p class="mt"><a href="{{ '/archivo/' | relative_url }}">Ver todo lo publicado, por meses</a></p>
+{% else %}{% include portadas/vacio.html %}{% endif %}</div>
+{% include portadas/semana.html %}{% include portadas/sobre.html %}{% include portadas/ig.html %}
+</div></div></div>

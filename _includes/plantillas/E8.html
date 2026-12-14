@@ -1,0 +1,8 @@
+<div class="v4"><div class="wrap pad"><div class="read mx">
+{% include piezas/cab.html %}
+{% include piezas/verso.html clase="e8-pas" %}
+{% include piezas/texto.html %}
+{% if page.preguntas and page.preguntas.size > 0 %}<div class="box"><h3>Preguntas para pensar</h3><ol class="e8-q">{% for q in page.preguntas %}{% if q != "" %}<li>{{ q }}</li>{% endif %}{% endfor %}</ol></div>{% endif %}
+{% if page.aplicar and page.aplicar != "" %}<div class="box e8-ap"><h3>Para esta semana</h3><p class="m0">{{ page.aplicar }}</p></div>{% endif %}
+{% include bloques.html %}
+</div></div></div>

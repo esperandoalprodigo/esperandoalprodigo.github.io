@@ -1,0 +1,17 @@
+{%- comment -%} Deja en "lst" el diseño del listado: actual, L1 a L7. {%- endcomment -%}
+{%- assign clave = include.clave | default: "entradas" -%}
+{%- assign campo = "listado_" | append: clave -%}
+{%- assign lst = site.data.ajustes[campo] | default: "actual" -%}
+{%- if lst == "automatico" -%}
+  {%- assign confoto = 0 -%}{%- for x in include.lista -%}{%- if x.imagen and x.imagen != "" -%}{%- assign confoto = confoto | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign mitad = include.lista.size | divided_by: 2.0 -%}
+  {%- case clave -%}
+  {%- when "pensamiento" -%}{%- assign lst = "L2" -%}
+  {%- when "palabra" -%}{%- assign lst = "L5" -%}
+  {%- when "testimonio" -%}{%- assign lst = "L6" -%}
+  {%- when "archivo" -%}{%- assign lst = "L4" -%}
+  {%- when "meditacion", "reflexion" -%}{%- if confoto > mitad -%}{%- assign lst = "L1" -%}{%- else -%}{%- assign lst = "L6" -%}{%- endif -%}
+  {%- else -%}{%- if include.lista.size > 30 -%}{%- assign lst = "L7" -%}{%- else -%}{%- assign lst = "L1" -%}{%- endif -%}
+  {%- endcase -%}
+{%- endif -%}
+{%- if clave == "archivo" and lst == "actual" -%}{%- assign lst = "L4" -%}{%- endif -%}

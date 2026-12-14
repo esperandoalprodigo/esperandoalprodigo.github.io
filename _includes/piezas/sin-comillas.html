@@ -1,0 +1,3 @@
+{%- comment %} v27 · Quita las comillas « » del principio y del final si el texto ya las trae, para que la plantilla ponga las suyas sin duplicarlas. Uso: include piezas/sin-comillas.html t=texto → devuelve sc {% endcomment -%}
+{%- assign sc = include.t | strip -%}{%- assign c0 = sc | slice: 0 -%}{%- if c0 == "«" -%}{%- assign sc = sc | slice: 1, 100000 | strip -%}{%- endif -%}
+{%- assign cl = sc | slice: -1 -%}{%- if cl == "»" -%}{%- assign n = sc.size | minus: 1 -%}{%- assign sc = sc | slice: 0, n | strip -%}{%- endif -%}

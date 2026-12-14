@@ -1,0 +1,7 @@
+<div class="v4"><div class="wrap pad">
+<div class="i6-arch"><div class="i6-sym" aria-hidden="true">{% include simbolo.html %}</div>{% include portadas/h1.html %}{% include portadas/lema.html sinlede=true %}</div>
+<div class="read mx sec"><p class="lede ctr">{{ site.data.ajustes.lema }}{% if site.data.ajustes.bienvenida != "" %} {{ site.data.ajustes.bienvenida }}{% endif %}</p>
+{% if posts.size > 0 %}<h2 class="ctr">Lo último</h2><ul class="i6-list">{% for c in posts limit:5 %}<li><span class="lab">{{ site.data.tipos[c.tipo].nombre | downcase }}</span><a href="{{ c.url | relative_url }}">{{ c.title }}</a></li>{% endfor %}</ul>
+<p class="ctr"><a href="{{ '/entradas/' | relative_url }}">Ver todas las entradas</a></p>{% else %}{% include portadas/vacio.html %}{% endif %}
+{% include portadas/semana.html %}{% include portadas/ig.html %}
+</div></div></div>

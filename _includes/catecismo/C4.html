@@ -1,0 +1,14 @@
+<div class="v4"><div class="wrap pad">
+<div class="read mx"><p class="kicker">una pregunta por semana</p><h1>Catecismo</h1>
+<p class="lede">El Catecismo de Spurgeon, una pregunta nueva cada semana, con sus citas bíblicas.</p></div>
+<div class="read mx">{% include catecismo/presentacion.html %}</div>
+{% if semanas.size > 0 %}{%- assign ult = semanas | last -%}{%- assign q = site.data.spurgeon | where: "numero", ult.numero | first -%}
+<div class="weekly mt"><div class="qnum" aria-hidden="true">{{ ult.numero }}</div><div><p class="kicker">esta semana · pregunta {{ ult.numero }}</p><p class="q">{{ q.pregunta }}</p><a class="btn" href="{{ ult.url | relative_url }}">Ver la pregunta</a></div></div>
+{% else %}<p class="empty">La primera pregunta llegará pronto.</p>{% endif %}
+<div class="sec"><div class="sec-h"><h2>El recorrido</h2><a href="{{ '/catecismo/temas/' | relative_url }}">Ver las preguntas por temas</a></div>
+<p class="tag-note">Las preguntas ya publicadas se pueden abrir para repasarlas. Las demás irán llegando una cada semana.</p>
+<ol class="path">{%- for n in (1..82) -%}{%- assign qx = semanas | where: "numero", n | first -%}
+<li>{% if qx %}{%- assign qq = site.data.spurgeon | where: "numero", n | first -%}<a href="{{ qx.url | relative_url }}"{% if qx.url == ult.url %} class="on"{% endif %} aria-label="Pregunta {{ n }}: {{ qq.pregunta }}" title="{{ qq.pregunta }}">{{ n }}</a>{% else %}<span aria-label="Pregunta {{ n }}, próximamente">{{ n }}</span>{% endif %}</li>
+{%- endfor -%}</ol></div>
+<p class="c-credito">Catecismo de Spurgeon · © Chapel Library</p>
+</div></div>

@@ -1,8 +1,11 @@
 {% assign e = include.e %}
+{%- assign bq = nil -%}{%- for b in e.bloques -%}{%- if bq == nil and b.texto and b.texto != "" -%}{%- if b.tipo == "versiculo" or b.tipo == "cita" -%}{%- assign bq = b -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 <a class="tarjeta" href="{{ e.url | relative_url }}">
   {% if e.imagen %}<img class="tarjeta-img" src="{{ e.imagen | relative_url }}" alt="" loading="lazy">
   {% elsif e.tipo == "pensamiento" %}<div class="tarjeta-sin"><p>{{ e.content | strip_html | truncatewords: 22 }}</p></div>
   {% elsif e.versiculo %}<div class="tarjeta-sin"><p>{{ e.versiculo | truncatewords: 20 }}</p></div>
+  {% elsif e.destacado and e.destacado != "" %}{% include piezas/sin-comillas.html t=e.destacado %}<div class="tarjeta-sin"><p>«{{ sc }}»</p></div>
+  {% elsif bq %}<div class="tarjeta-sin"><p>{{ bq.texto | truncatewords: 22 }}</p></div>
   {% else %}<div class="tarjeta-sin">{% include simbolo.html %}</div>{% endif %}
   <div class="tarjeta-txt">
     <p class="etiqueta">{{ site.data.tipos[e.tipo].nombre }}{% if e.numero %}Catecismo · pregunta {{ e.numero }}{% endif %}</p>

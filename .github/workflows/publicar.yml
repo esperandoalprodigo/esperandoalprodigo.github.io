@@ -1,10 +1,15 @@
-# Construye y publica la web. Se ejecuta al guardar desde el panel y cada día a primera hora,
+# Construye y publica la web. Se ejecuta al guardar desde el panel y cada día a las 00:03 (Madrid),
 # para que las entradas con fecha futura salgan solas ese día. Además reduce el peso de las fotos.
 name: Publicar la web
 on:
   push:
     branches: [main]
   schedule:
+    # Justo después de medianoche en Madrid, para que lo del día salga a las 00:00.
+    # GitHub usa la hora universal (UTC): 23:03 UTC es 00:03 en Madrid en invierno
+    # y 22:03 UTC es 00:03 en verano. La de las 05:17 UTC (6:17 o 7:17 en Madrid) queda de respaldo.
+    - cron: "3 22 * * *"
+    - cron: "3 23 * * *"
     - cron: "17 5 * * *"
   workflow_dispatch:
 permissions:

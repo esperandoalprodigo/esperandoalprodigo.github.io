@@ -1,0 +1,1 @@
+<div class="btns{% if include.clase %} {{ include.clase }}{% endif %}">{% if posts.size > 0 %}<a class="btn" href="{{ posts.first.url | relative_url }}">Leer lo último</a>{% endif %}{% if site.data.ajustes.mostrar_sobre_mi %}<a class="btn ghost" href="{{ '/sobre-mi/' | relative_url }}">Empieza aquí</a>{% endif %}</div>

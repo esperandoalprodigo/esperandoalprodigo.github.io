@@ -1,0 +1,25 @@
+{%- assign q = include.q -%}
+{%- assign enlace = page.url | absolute_url -%}{%- capture mensaje %}{{ page.title }} {{ enlace }}{% endcapture -%}
+{%- comment %} v23 · Final de cada pregunta del catecismo: un panel para compartir y una fila de navegación. {% endcomment -%}
+<div class="v4 estrecho no-print c-fin">
+<div class="c-acciones">
+  <div class="c-acc"><p class="c-acc-t">Compártela con otros padres</p>
+    <div class="c-acc-b"><a class="btn ghost" href="https://wa.me/?text={{ mensaje | url_encode }}" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost" type="button" data-enlace="{{ enlace }}" onclick="copiarEnlace(this)">Copiar enlace</button><span class="compartir-aviso" role="status" aria-live="polite"></span></div></div>
+</div>
+{%- assign n_ant = include.n | minus: 1 -%}{%- assign n_sig = include.n | plus: 1 -%}{%- assign hoy = site.time | date: "%s" | plus: 0 -%}
+{%- assign p_ant = nil -%}{%- assign p_sig = nil -%}
+{%- for d in site.catecismo -%}{%- assign ds = d.date | date: "%s" | plus: 0 -%}{%- assign dn = d.numero | plus: 0 -%}
+{%- if ds <= hoy -%}{%- if dn == n_ant -%}{%- assign p_ant = d -%}{%- elsif dn == n_sig -%}{%- assign p_sig = d -%}{%- endif -%}{%- endif -%}
+{%- endfor -%}
+<nav class="c-pasar" aria-label="Pasar de pregunta">
+{%- if p_ant -%}{%- assign qa = site.data.spurgeon | where: "numero", n_ant | first -%}
+<a class="c-pasar-a ant" href="{{ p_ant.url | relative_url }}" rel="prev"><span class="c-pasar-l"><span aria-hidden="true">←</span> Anterior · Pregunta {{ n_ant }}</span><span class="c-pasar-q">{{ qa.pregunta }}</span></a>
+{%- endif -%}
+{%- if p_sig -%}{%- assign qs = site.data.spurgeon | where: "numero", n_sig | first -%}
+<a class="c-pasar-a sig" href="{{ p_sig.url | relative_url }}" rel="next"><span class="c-pasar-l">Siguiente · Pregunta {{ n_sig }} <span aria-hidden="true">→</span></span><span class="c-pasar-q">{{ qs.pregunta }}</span></a>
+{%- elsif include.n < 82 -%}
+<p class="c-pasar-a sig pronto"><span class="c-pasar-l">Pregunta {{ n_sig }}</span><span class="c-pasar-q">Llega la próxima semana.</span></p>
+{%- endif -%}
+</nav>
+<nav class="c-nav" aria-label="Catecismo"><a href="{{ '/catecismo/' | relative_url }}">Todas las preguntas</a><a href="{{ '/catecismo/' | relative_url }}#para-padres">Cómo usarlo con niños pequeños</a></nav>
+</div>

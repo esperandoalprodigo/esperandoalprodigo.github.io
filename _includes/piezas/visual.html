@@ -1,0 +1,7 @@
+{%- assign vp = include.e -%}
+{%- assign bq = nil -%}{%- for b in vp.bloques -%}{%- if bq == nil and b.texto and b.texto != "" -%}{%- if b.tipo == "versiculo" or b.tipo == "cita" -%}{%- assign bq = b -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if vp.imagen and vp.imagen != "" -%}<div class="ph{% if include.clase %} {{ include.clase }}{% endif %}"><img src="{{ vp.imagen | relative_url }}" alt="" loading="{% if include.eager %}eager{% else %}lazy{% endif %}"></div>
+{%- elsif vp.tipo == "pensamiento" -%}<div class="ph vs{% if include.clase %} {{ include.clase }}{% endif %}" aria-hidden="true"><p>{{ vp.content | strip_html | truncatewords: 22 }}</p></div>
+{%- elsif vp.versiculo and vp.versiculo != "" -%}<div class="ph vs{% if include.clase %} {{ include.clase }}{% endif %}" aria-hidden="true"><p>{{ vp.versiculo | truncatewords: 22 }}</p>{% if vp.cita %}<span>{{ vp.cita }}</span>{% endif %}</div>
+{%- elsif bq -%}<div class="ph vs{% if include.clase %} {{ include.clase }}{% endif %}" aria-hidden="true"><p>{{ bq.texto | truncatewords: 22 }}</p></div>
+{%- else -%}<div class="ph sy{% if include.clase %} {{ include.clase }}{% endif %}" aria-hidden="true">{% include simbolo.html %}</div>{%- endif -%}

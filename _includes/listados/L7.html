@@ -1,0 +1,9 @@
+<div class="finder" data-finder>
+<label class="sr" for="q">Buscar en las entradas</label>
+<div class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Buscar un tema, por ejemplo «espera»" autocomplete="off"></div>
+<div class="chips" role="group" aria-label="Filtrar por sección"><button type="button" class="chip" data-f="" aria-pressed="true">Todas</button>{% for x in site.data.tipos %}{% assign n = lista | where: "tipo", x[0] %}{% if n.size > 0 %}<button type="button" class="chip" data-f="{{ x[0] }}" aria-pressed="false">{{ x[1].plural }}</button>{% endif %}{% endfor %}</div>
+<p class="dato" aria-live="polite" data-count>{{ lista.size }} entradas</p>
+<ol class="rows">{% for c in lista %}{% include piezas/fila.html e=c res=true %}{% endfor %}</ol>
+<p class="empty" data-empty hidden>No hay entradas con esa búsqueda.</p>
+<p class="mt"><a href="{{ '/archivo/' | relative_url }}">Ver todo por meses</a> · <a href="{{ '/catecismo/' | relative_url }}">Catecismo</a></p>
+</div>

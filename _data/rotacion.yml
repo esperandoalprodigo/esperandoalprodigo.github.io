@@ -1,0 +1,14 @@
+# Orden en que van rotando las plantillas de cada tipo de entrada cuando la plantilla está en «Automática»
+# y en Ajustes está elegido «Rotación». Cada entrada nueva de un tipo toma la siguiente de su lista,
+# así dos entradas seguidas del mismo tipo nunca se ven iguales. El orden se ha mezclado a propósito.
+pensamiento: [P3, E9, P1, P4, E3, P2]
+reflexion: [R2, E6, R1, R3, E1, E2]
+meditacion: [M2, M1, E2]
+palabra: [E2, W1, W2, E8]
+testimonio: [E4, T1, T3, T2]
+# Plantillas que solo entran en la rotación si la entrada tiene ese campo relleno.
+requiere:
+  E1: imagen
+  E2: versiculo
+  E8: preguntas
+  T2: saludo

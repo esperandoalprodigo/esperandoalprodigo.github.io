@@ -1,0 +1,13 @@
+{%- comment -%} Deja en "por" el diseño de la portada: actual, I1 a I8. {%- endcomment -%}
+{%- assign por = site.data.ajustes.portada | default: "actual" -%}
+{%- if por == "automatico" -%}
+  {%- assign destacadas = site.posts | where: "destacada", true -%}
+  {%- assign confoto = 0 -%}{%- for x in site.posts -%}{%- if x.imagen and x.imagen != "" -%}{%- assign confoto = confoto | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign mitad = site.posts.size | divided_by: 2.0 -%}
+  {%- if destacadas.size >= 3 -%}{%- assign por = "I8" -%}
+  {%- elsif site.posts.size < 6 -%}{%- assign por = "actual" -%}
+  {%- elsif site.posts.size <= 20 -%}{%- assign por = "I5" -%}
+  {%- elsif confoto > mitad -%}{%- assign por = "I2" -%}
+  {%- else -%}{%- assign por = "I7" -%}
+  {%- endif -%}
+{%- endif -%}

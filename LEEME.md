@@ -1,3 +1,115 @@
+# Web Esperando al Pródigo · v28 (14 de diciembre de 2026)
+
+Igual que la v27. La web se actualiza sola justo después de medianoche (00:03, hora de Madrid), así que las entradas y las preguntas del catecismo salen desde las 00:00 de su día. GitHub puede retrasar estas actualizaciones unos minutos. Se mantiene una segunda actualización de respaldo a las 6:17 (7:17 en verano).
+
+# Web Esperando al Pródigo · v27 (14 de diciembre de 2026)
+
+Revisión completa del diseño sobre la v26.
+
+- **Pie siempre abajo.** En las páginas cortas (Contacto, Cookies, Meditaciones…) el pie va al final de la pantalla, como en el resto.
+- **Texto justificado.** Los párrafos y las listas del texto van justificados, con separación de sílabas en español. Títulos, etiquetas, citas, datos, versículos grandes y lo que va centrado se quedan como estaban. En el móvil, los recuadros del catecismo tienen menos margen para que el texto se reparta mejor.
+- **Comillas dobles.** Las plantillas M2 y T1 ya no ponen «« »» cuando el texto trae sus propias comillas (pasaba en «Mientras tanto, esperemos en Él»).
+- **Un solo estilo de botón.** Todos los botones usan la letra de la web publicada (Lato en negrita).
+- **Plantillas nuevas con el estilo de siempre.** E2 a E10: etiqueta en mayúsculas, títulos finos, citas bíblicas como en el resto, sin la ruta «Entradas / …» y con la misma columna de 720 px que el recuadro de contacto.
+- **Tarjetas sin hueco vacío.** Las tarjetas y paneles de las entradas sin versículo muestran la frase destacada o el primer versículo de la entrada. Si no hay ninguno, el símbolo se ve más grande.
+- **Compartir.** Los botones WhatsApp y Copiar enlace van siempre juntos.
+- **Aviso legal.** Titular y contacto en dos líneas.
+- **Movimiento.** La entrada suave de la cabecera vuelve a las plantillas nuevas y a R3, que la habían perdido. Comparado página a página con la v15 publicada, no falta ningún movimiento.
+- **Ejemplos de entrada.** Se guardan en la carpeta _ejemplos (no se publica) como modelo para cuando haga falta ese tipo de entrada.
+
+# Web Esperando al Pródigo · v26 (14 de diciembre de 2026)
+
+Igual que la v25. Cambian solo los días de las entradas cortas: cada semana, la reflexión sale el lunes y las tres entradas cortas que salen de ella, el jueves, el viernes y el sábado (antes, viernes, sábado y domingo). La primera semana, la reflexión sale el martes 15 de diciembre por el lanzamiento, y las cortas el 17, el 18 y el 19.
+
+# Web Esperando al Pródigo · v25 (14 de diciembre de 2026)
+
+Igual que la v24, con estos cambios:
+
+- **Explicaciones del catecismo aprobadas por Geoconda.** Se ven en las preguntas 1 a 5. Se pueden ocultar desde el panel, en Ajustes.
+- **Sin «Repasar» ni «Imprimir lámina».** El final de cada pregunta deja solo el panel para compartir, los enlaces a la pregunta anterior y la siguiente, y la fila con «Todas las preguntas» y «Cómo usarlo con niños pequeños». También se quita el paso que hablaba de esos botones en «Cómo usarlo cada semana».
+- **Sin fotos por ahora.** La web no lleva ninguna foto. En el panel desaparecen los campos para subir fotos y las plantillas que solo tienen sentido con foto (E1, E5, I4 y L3, y los bloques Foto con pie y Galería). Las plantillas P2, R2 y E9 siguen disponibles: sin foto muestran el versículo, el texto o el símbolo sobre color.
+
+# Web Esperando al Pródigo · v24 (13 de diciembre de 2026)
+
+Igual que la v23, con el final de cada pregunta del catecismo más ordenado y el pie corregido.
+
+**Final de la pregunta.** El crédito «Catecismo de Spurgeon · © Chapel Library» va pegado al texto de Chapel Library, antes de la explicación para niños. Después hay un solo panel con dos partes, «Para practicar en casa» (Repasar, Imprimir lámina) y «Compártela con otros padres» (WhatsApp, Copiar enlace), con todos los botones iguales. Debajo están los enlaces a la pregunta anterior y a la siguiente, cada uno con el texto de su pregunta. La pregunta 1 solo tiene «Siguiente». Si la siguiente aún no se ha publicado, se avisa de que llega la próxima semana, así nunca hay un enlace a una página que todavía no existe. Al final, «Todas las preguntas» y «Cómo usarlo con niños pequeños» van en una sola fila.
+
+**Pie.** El logotipo pasa de 150 px a unos 230 a 270 px de ancho, según la pantalla, para que sus letras tengan la misma altura que las de los enlaces.
+
+# Web Esperando al Pródigo · v23 (13 de diciembre de 2026)
+
+Igual que la v22, con dos cambios.
+
+**Letra grande, pero sin exagerar, y fluida en cualquier pantalla.** El texto de lectura va de 19 px en el móvil a 20 px en el ordenador, y el general de 18 a 19 px. Ningún texto baja de 16 px. Los tamaños crecen poco a poco entre 360 y 1280 px de ancho, sin saltos. Los títulos de las tarjetas de sección («Pensamientos», «Meditaciones») se ajustan al ancho de la tarjeta para no salirse en el móvil. Probado en 320, 360, 390, 768, 1024, 1280 y 1920 px en todas las portadas, listados, entradas y catecismo.
+
+**Explicación para niños en el catecismo (prueba en las preguntas 1 a 5).** Bajo la pregunta, la respuesta y los versículos de Chapel Library aparece un bloque aparte, «Para explicárselo a los niños», con un «¿Por qué?» y dos preguntas «Para hablar en familia». Lleva una nota que dice que el texto es de Esperando al Pródigo y no forma parte del catecismo. En el panel, cada pregunta tiene dos campos nuevos (Explicación y Para hablar en familia), y en Ajustes hay un interruptor para mostrar u ocultar todas las explicaciones a la vez. Las preguntas sin explicación se ven igual que antes.
+
+# Web Esperando al Pródigo · v22 (13 de diciembre de 2026)
+
+Igual que la v21, con el **crédito de Chapel Library más discreto**: una sola línea corta, «Catecismo de Spurgeon · © Chapel Library», al pie de cada página del catecismo, en gris y separada por una raya fina. Se quita la mención repetida de la entradilla. El crédito completo sigue en el Aviso legal y en la lámina para imprimir.
+
+---
+
+# Web Esperando al Pródigo · v21 (13 de diciembre de 2026)
+
+Igual que la v20, con el **movimiento de la vela**: en la portada el arco se dibuja, la vela sube desde el suelo, la llama se enciende sobre ella, un halo cálido respira alrededor y la llama tiembla despacio. El símbolo pequeño hace lo mismo. El icono pequeño de llama (separador de los textos y plantilla P4) pasa a ser también una vela entera. Si el móvil u ordenador tiene activado «reducir movimiento», todo se ve quieto, con el halo encendido.
+
+---
+
+# Web Esperando al Pródigo · v20 (13 de diciembre de 2026)
+
+Igual que la v19 (plantillas en rotación), con tres cambios:
+
+- **Catecismo para padres con niños pequeños.** La página del catecismo abre con una presentación dirigida a los padres: qué es el catecismo y cómo usarlo cada semana con los niños (leer en voz alta, repetir durante la semana, leer los versículos, Repasar e Imprimir lámina). Cada pregunta enlaza a esa presentación. El texto se edita en el panel, en «Catecismo · presentación para padres».
+- **Símbolo con la vela entera.** El arco lleva dentro la vela completa (cuerpo y llama), como en la propuesta «La luz encendida». Cambia en la cabecera, el pie, el favicon, la portada, las tarjetas sin foto y la imagen para compartir (`assets/compartir.png`, que además pasa a decir «padres»).
+- **Letra más grande en toda la web**, pensando también en personas mayores: el texto de lectura pasa de 19 a 21 px, el resto de 18 a 20 px, los botones son más grandes y ningún texto baja de 16 px.
+
+Las fechas de publicación no cambian: reflexión el lunes y las piezas que salen de ella el jueves, el viernes y el sábado. La web las publica sola cada mañana a las 6:17.
+
+---
+
+# Web Esperando al Pródigo · v19 (13 de diciembre de 2026)
+
+Igual que la v18, con un cambio: **las plantillas de las entradas van rotando**.
+
+- Todas las entradas tienen la plantilla en «Automática», también las 16 programadas.
+- Cada entrada de un tipo toma la siguiente plantilla de la lista de su tipo, así dos entradas seguidas del mismo tipo nunca se ven iguales. Las listas están mezcladas y se pueden cambiar en `_data/rotacion.yml`:
+  - Pensamiento: P3, E9, P1, P4, E3, P2
+  - Reflexión: R2, E6, R1, R3, E1, E2
+  - Meditación: M2, M1, E2
+  - Palabra: E2, W1, W2, E8
+  - Testimonio: E4, T1, T3, T2
+- Las plantillas que necesitan algo solo entran si la entrada lo tiene: E1 necesita foto, E2 versículo, E8 preguntas y T2 saludo.
+- La plantilla de cada entrada no cambia de un día a otro: depende de su orden dentro de su tipo, y las entradas nuevas se añaden al final.
+- Las series siguen usando E10 y las entradas con dos fotos o más, E5.
+- Para fijar una plantilla concreta en una entrada, se elige en su campo «Plantilla». Para volver a la elección según el contenido de la v18, en Ajustes de la web, «Plantillas automáticas de las entradas» › «Según el contenido».
+
+---
+
+# Web Esperando al Pródigo · v18 (13 de diciembre de 2026)
+
+Hecha sobre la versión publicada (v15, la del repositorio el 7 de diciembre). No incluye los cambios de menú y pie de la v16 y la v17, que no se llegaron a subir.
+
+## Qué añade la v18
+
+Nada de lo publicado cambia de aspecto: las 16 entradas programadas, la portada y las secciones se ven igual. Lo nuevo hay que elegirlo en el panel o se activa solo en entradas nuevas con la plantilla en «Automática».
+
+- **Diez plantillas de entrada más (E1 a E10):** E1 Con foto de portada, E2 Pasaje en cabecera, E3 Pensamiento en tarjeta, E4 Testimonio, E5 Fotos (una, en rejilla o en carrusel), E6 Lectura larga, E7 Oración, E8 Estudio bíblico con preguntas, E9 Texto sobre foto y E10 Serie en varias partes.
+- **Plantilla automática según el contenido.** Si una entrada tiene la plantilla en «Automática», la web elige sola: serie → E10; dos fotos o más → E5; pensamiento con foto → P2, sin foto → P1; testimonio con «antes» y «después» → T3, con saludo → T2, si no T1; palabra con puntos → W2, con preguntas → E8, si no W1; meditación con oración y pregunta → M2, si no M1; reflexión con foto → R2, sin foto y de más de 1.200 palabras → E6, si no R1. Las entradas que ya tienen plantilla elegida no cambian.
+- **Ocho portadas (I1 a I8)** en «Ajustes de la web › Diseño de la portada»: Lema y destacado, Revista, Diario sencillo, Bienvenida con foto, Por secciones, Ventana, Periódico y Carrusel de destacadas. Viene puesta «Actual». La opción «Automática» cambia sola según crece el blog: menos de 6 entradas, la actual; de 6 a 20, I5; más de 20, I2 si la mayoría tiene foto o I7 si no; con 3 o más entradas marcadas como destacadas, I8.
+- **Siete listados (L1 a L7)** para la página Entradas y para cada sección, en Ajustes: Tarjetas con imagen, Lista compacta, Rejilla de fotos, Por meses, Destacado y lista, Tarjetas de color y Con buscador. Viene puesto «Actual». Con «Automático»: Pensamientos L2, Palabra L5, Testimonios L6, Reflexiones y Meditaciones L1 o L6 según tengan foto, y Entradas L1 hasta 30 entradas y L7 (buscador) a partir de ahí.
+- **Página nueva «Por meses»** en /archivo/, enlazada desde Entradas.
+- **Catecismo:** en cada pregunta, botones «Repasar» (tarjeta que se gira para ver la respuesta) e «Imprimir lámina» (hoja con la pregunta, líneas para escribir y el primer versículo citado). El diseño de cada pregunta se puede elegir: C1 Ficha, C2 Para niños o C3 Conversación. La página general puede ser la actual, C4 Recorrido o C7 Por temas, y hay una página nueva /catecismo/temas/. Los temas son una agrupación orientativa y se cambian en el panel, en «Temas del catecismo».
+- En C1 la etiqueta dice «Pregunta N», sin «de 82».
+- **Campos nuevos en las entradas:** «Destacar en la portada», «Más fotos», «E4: testimonio de otra persona», «E8: preguntas para pensar», «E8: para esta semana» y los tres campos de «Serie».
+
+## Subir la v18
+
+Sube **todo el contenido** de esta carpeta al repositorio esperandoalprodigo.github.io (Add file › Upload files), incluidos los archivos ocultos `.pages.yml` y la carpeta `.github`, y pulsa Commit changes. La web se vuelve a publicar sola en uno o dos minutos.
+
+---
+
 # Web Esperando al Pródigo · v3 (17 de noviembre de 2026)
 
 Cambios respecto a la v2: bloques dentro del texto, botones para compartir por WhatsApp y copiar el enlace, la foto de la entrada aparece al compartir, publicación programada y fotos reducidas al publicar. El panel usa la sintaxis comprobada en la documentación de Pages CMS.

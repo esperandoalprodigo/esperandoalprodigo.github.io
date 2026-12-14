@@ -377,3 +377,164 @@ a,.boton,.filtros a{transition:color var(--mov-corto) ease-out,background-color 
   .heroe-arco svg{transform:none!important}
   .progreso{display:none}
 }
+
+/* v20 · Presentación del catecismo para padres con niños pequeños */
+.c-presenta{background:var(--rosa);border-radius:18px;padding:clamp(22px,4vw,36px);margin:8px 0 40px}
+.c-presenta h2{font-size:clamp(26px,3.4vw,32px);font-weight:300;margin:0 0 12px}
+.c-presenta h3{font-size:22px;margin:22px 0 8px}
+.c-presenta p{margin:0 0 12px}
+.c-presenta ol{margin:0;padding-left:1.4em}.c-presenta li{margin:0 0 10px;padding-left:4px}
+.c-presenta-cierre{font-family:'Josefin Sans',sans-serif;font-size:clamp(20px,2.6vw,24px);color:var(--terra);margin:18px 0 0!important}
+.c-lista-t{font-size:clamp(24px,3vw,30px);font-weight:300;margin:0 0 12px}
+
+/* v23 · Letra grande pero sin exagerar, pensada también para personas mayores.
+   Escala fluida: cada tamaño crece de forma continua entre un móvil de 360 px y un
+   ordenador de 1280 px, sin saltos. Texto de lectura de 19 a 20 px y nada por debajo de 16 px. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:clamp(18px,17.61px + .109vw,19px);line-height:1.7}
+.prosa,.versiculo p,.c-resp,.c-explica-txt{font-size:clamp(19px,18.61px + .109vw,20px)}
+.prosa h2{font-size:clamp(25px,23.83px + .326vw,28px)}
+.prosa h3{font-size:clamp(21px,20.22px + .217vw,23px)}
+.entradilla,.tarjeta-sin p{font-size:clamp(20px,19.22px + .217vw,22px)}
+.etiqueta,.ref{font-size:16px}
+.menu a{font-size:clamp(17px,16.61px + .109vw,18px)}
+.boton{font-size:17px;padding:12px 22px;min-height:48px}
+.meta{font-size:16px}
+.tarjeta-txt h3,.puerta h3{font-size:clamp(21px,20.22px + .217vw,23px)}
+.tarjeta-txt p,.puerta p{font-size:17px}
+.indice,.volver{font-size:17px}
+.aviso-ejemplo,.b-foto figcaption,.b-oracion .h{font-size:16px}
+.c-familia{font-size:18px}
+.c-credito{font-size:16px}
+.c2-resp{font-size:clamp(20px,19.61px + .109vw,21px)}.c2-actividad{font-size:18px}
+.filtros a{font-size:16px}
+.lista-cat a{font-size:clamp(19px,18.22px + .217vw,21px)}
+.compartir-t{font-size:clamp(18px,17.61px + .109vw,19px)}
+.compartir-aviso,.compartir-campo{font-size:17px}
+.cierre-dia{font-size:18px}
+.t-firma{font-size:17px}
+.carta-firma{font-size:clamp(20px,19.61px + .109vw,21px)}
+.pie,.pie-copy{font-size:16px}
+.heroe-esquina{font-size:16px}
+.heroe .lema,.portada .lema{font-size:clamp(20px,19.22px + .217vw,24px)}
+
+/* v20 · Símbolo con la vela entera: la vela aparece justo antes que la llama */
+.portada .sym-vela{animation:aparecer 700ms ease-out 900ms both}
+.arco-vela{fill:var(--tarjeta);stroke:var(--terra);stroke-width:3}
+@media (prefers-reduced-motion:no-preference){.arco-vela{animation:aparecer 900ms ease-out 1000ms both}}
+
+/* v21 · Movimiento de la vela: el arco se dibuja, la vela sube desde el suelo,
+   la llama se enciende sobre ella, un halo cálido respira alrededor y la llama tiembla despacio.
+   Todo se apaga si el dispositivo pide «reducir movimiento» (regla general de más arriba). */
+@keyframes vela-sube{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
+@keyframes encender{0%{opacity:0;transform:scale(.15)}60%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes halo-in{from{opacity:0}to{opacity:.85}}
+@keyframes halo{0%,100%{opacity:.85;transform:scale(.94)}50%{opacity:1;transform:scale(1.06)}}
+.arco-halo{opacity:0;transform-box:fill-box;transform-origin:50% 50%;animation:halo-in 900ms ease-out 2000ms both,halo 4.5s ease-in-out 2900ms infinite}
+.arco-vela{transform-box:fill-box;transform-origin:50% 100%;animation:vela-sube 900ms var(--curva) 950ms both}
+.arco-llama{animation:encender 900ms var(--curva) 1750ms both,llama 5s ease-in-out 2700ms infinite}
+.portada .sym-vela{transform-box:fill-box;transform-origin:50% 100%;animation:vela-sube 800ms var(--curva) 800ms both}
+.portada .sym-llama{animation:encender 800ms var(--curva) 1500ms both,llama 5s ease-in-out 2400ms infinite}
+.llama{width:12px;height:30px}
+.p4 .llama{width:16px;height:40px}
+@media (prefers-reduced-motion:reduce){.arco-halo{opacity:.85}}
+
+/* v22 · Crédito de Chapel Library: una sola línea discreta al pie del catecismo */
+.c-credito{font-size:16px;color:var(--suave);margin-top:32px;padding-top:14px;border-top:1px solid var(--borde)}
+
+/* v23 · Explicación para niños del catecismo, separada del texto de Chapel Library */
+.c-explica{margin:40px 0 0;padding:28px clamp(20px,4vw,32px) 24px;background:var(--tarjeta);border-left:4px solid var(--terra);border-radius:0 14px 14px 0}
+.c-explica-et{margin:0 0 4px;font-family:'Josefin Sans',sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--terra)}
+.c-explica h2{margin:0 0 14px;font-size:clamp(24px,1.6vw + 18px,28px)}
+.c-explica-txt p{margin:0 0 14px}
+.c-explica .c-familia{margin:22px 0 0;background:var(--fondo)}
+.c-explica .c-familia h3{margin:0 0 8px;font-size:clamp(19px,.6vw + 17px,21px)}
+.c-explica .c-familia ul{margin:0;padding-left:1.2em}.c-explica .c-familia li{margin:0 0 8px}
+.c-explica-nota{margin:18px 0 0;font-size:16px;color:var(--suave)}
+
+/* v23 · Títulos de las tarjetas de sección: se ajustan al ancho de la tarjeta para que
+   palabras largas como «Pensamientos» o «Meditaciones» nunca se salgan en el móvil */
+.puerta h3{font-size:19px}
+@supports (font-size:1cqi){.puerta{container-type:inline-size}.puerta h3{font-size:clamp(17px,14.5cqi,23px)}}
+
+/* v23 · Final de las preguntas del catecismo: menos piezas sueltas.
+   El crédito va pegado al texto de Chapel Library; después la explicación,
+   un panel para compartir y una fila de navegación. */
+.c-credito{margin:18px 0 0;padding:0;border:0;font-size:16px;color:var(--suave)}
+.c-fin{margin-top:40px}
+.c-acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border:1px solid var(--borde);border-radius:14px;background:var(--fondo)}
+.c-acc{padding:20px 22px}
+.c-acc + .c-acc{border-left:1px solid var(--borde)}
+.c-acc-t{margin:0 0 12px;font-family:'Josefin Sans',sans-serif;font-size:18px;color:var(--tinta)}
+.c-acc-b{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c-acc-b .btn{font:inherit;font-family:'Josefin Sans',sans-serif;font-size:17px;cursor:pointer;min-height:48px;padding:0 20px}
+.c-acc-b .compartir-aviso{flex-basis:100%;font-size:16px;color:var(--suave)}
+.c-acc-b .compartir-aviso:empty{display:none}
+.c-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:28px;padding-top:18px;border-top:1px solid var(--borde);font-size:17px}
+.c-nav a{color:var(--terra);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+@media (max-width:620px){.c-acc + .c-acc{border-left:0;border-top:1px solid var(--borde)}}
+
+/* v23 · Pie: el logotipo a la misma escala que el texto de los enlaces */
+.pie-logo{width:clamp(230px,200px + 4vw,270px)}
+.pie{padding:24px 0}
+.pie-fila{gap:12px 32px}
+
+/* v23 · Pasar a la pregunta anterior o a la siguiente (solo las ya publicadas) */
+.c-pasar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+.c-pasar-a{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--borde);border-radius:14px;text-decoration:none;color:var(--tinta);background:var(--fondo);margin:0}
+a.c-pasar-a:hover{border-color:var(--terra)}
+a.c-pasar-a:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.c-pasar-a.sig{grid-column:2;text-align:right}
+.c-pasar-l{font-family:'Josefin Sans',sans-serif;font-size:17px;color:var(--terra)}
+.c-pasar-q{font-size:17px;line-height:1.45}
+.c-pasar-a.pronto{border-style:dashed;color:var(--suave)}
+.c-pasar-a.pronto .c-pasar-l{color:var(--suave)}
+@media (max-width:560px){.c-pasar{grid-template-columns:1fr}.c-pasar-a.sig{grid-column:1;text-align:left}}
+
+/* v27 · El pie siempre al final de la pantalla, también en las páginas cortas */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body>main{flex:1 0 auto}
+body>.pie,body>footer{flex-shrink:0}
+
+/* v27 · Texto del cuerpo justificado, con separación de sílabas en español.
+   Títulos, etiquetas, tablas, datos y lo que va centrado siguen como estaban. */
+:is(main :is(ol,ul):not([class])>li,.prosa p,.prosa li,.c-explica-txt p,.c-presenta p,.pasos li,.caja-rosa p,.versiculo p,.c-resp,.v4 .read p,.v4 .read li,.w1-texto,.cursiva):not(.ctr,.etiqueta,.ref,.c-presenta-cierre,.datos){text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+
+/* v27 · Un solo estilo de botón en toda la web (el de la web publicada: Lato en negrita) */
+.v4 .btn,.v4 .qtools .btn,.c-acc-b .btn{font-family:'Lato',system-ui,sans-serif!important;font-weight:700;letter-spacing:0;font-size:17px}
+.v4 .btn.ghost,.c-acc-b .btn.ghost{border-width:1.5px}
+
+/* v27 · Entrada suave de la cabecera también en las plantillas nuevas (la misma de la v15) */
+.v4 .crumbs,.v4 .lab,.v4 h1,.v4 .dato.m0,.v4 .lede,.v4 .e2-band,.v4 .e9-in>*,.v4 .e7-sym{animation:subir var(--mov-largo) var(--curva) both}
+.v4 .lab{animation-delay:100ms}.v4 h1{animation-delay:200ms}.v4 .dato.m0,.v4 .e2-band{animation-delay:300ms}.v4 .lede{animation-delay:380ms}
+@media (prefers-reduced-motion:reduce){.v4 .crumbs,.v4 .lab,.v4 h1,.v4 .dato.m0,.v4 .lede,.v4 .e2-band,.v4 .e9-in>*,.v4 .e7-sym{animation:none}}
+
+/* v27 · Plantillas nuevas (E2 a E10) con el mismo estilo que el resto de la web:
+   etiqueta en mayúsculas, títulos finos, citas como en los demás versículos,
+   sin ruta de navegación y con la misma columna de 720 px */
+body .v4 .lab{font-family:'Lato',system-ui,sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--terra)}
+body .v4 .verse cite,body .v4 .e2-band cite,body .v4 .e3-ref,body .v4 .e9-ref{font-family:'Lato',system-ui,sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--tinta)}
+body .v4 h1{font-weight:300;font-size:clamp(34px,5vw,52px);letter-spacing:0}
+body .v4 .e9-pic h1{font-size:clamp(20px,2.6vw,26px)}
+body .v4 .crumbs{display:none}
+body .v4 .read,body .v4 .narrow{max-width:720px}
+body .v4 .e2-band,body .v4 .e9-pic{max-width:720px}
+body .v4 .e9-pic{min-height:clamp(300px,46vh,460px)}
+
+/* v27 · Tarjetas y paneles sin versículo: el símbolo, a un tamaño que se vea intencionado */
+.r3-vacio .sym{width:min(40%,140px);height:auto}
+.v4 .ph.sy .sym{width:min(30%,96px)}
+
+/* v27 · Compartir: los dos botones siempre juntos; si no caben al lado del texto, bajan los dos */
+.compartir-b{display:flex;flex-wrap:nowrap;gap:10px}
+
+/* v27 · En el móvil, más ancho para el texto de los recuadros del catecismo (el justificado reparte mejor) */
+@media (max-width:560px){.c-explica{padding:22px 16px 18px}.c-explica .c-familia{padding:14px 12px}.c-presenta{padding-inline:18px}}
+
+/* v27 · Entrada suave también en la plantilla R3 (dos columnas), como en las demás */
+.r3-lado,.r3-texto>*:nth-child(-n+3){animation:subir var(--mov-largo) var(--curva) both}
+.r3-texto>*:nth-child(2){animation-delay:120ms}.r3-texto>*:nth-child(3){animation-delay:240ms}.r3-lado{animation-delay:200ms}
+@media (prefers-reduced-motion:reduce){.r3-lado,.r3-texto>*{animation:none}}
+
+/* v27 · Mismo espacio bajo el texto en todas las plantillas de entrada */
+body .entrada-v4 .v4 .pad,body article .v4 .pad{padding-bottom:clamp(8px,2vw,16px)}

@@ -1,0 +1,11 @@
+{% comment %} v23 · Explicación para niños (prueba en las preguntas 1 a 5). Texto de Esperando al Pródigo, separado del texto de Chapel Library. Se apaga en Ajustes: «Mostrar la explicación del catecismo». {% endcomment %}
+{% if site.data.ajustes.catecismo_explicaciones != false and page.explicacion and page.explicacion != "" %}
+<section class="c-explica" aria-labelledby="c-explica-t">
+  <p class="c-explica-et">Para explicárselo a los niños</p>
+  <h2 id="c-explica-t">¿Por qué?</h2>
+  <div class="c-explica-txt">{{ page.explicacion | markdownify }}</div>
+  {% if page.familia %}{% assign fj = page.familia | jsonify | slice: 0 %}
+  <div class="c-familia"><h3>Para hablar en familia</h3>{% if fj == "[" %}<ul>{% for f in page.familia %}<li>{{ f }}</li>{% endfor %}</ul>{% else %}<p>{{ page.familia }}</p>{% endif %}</div>{% endif %}
+  <p class="c-explica-nota">Esta explicación la escribe Esperando al Pródigo para leerla en familia. No forma parte del catecismo.</p>
+</section>
+{% endif %}

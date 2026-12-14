@@ -2,7 +2,7 @@
 title: No sufras, Dios está trabajando
 date: 2026-12-21
 tipo: reflexion
-plantilla: R1
+plantilla: auto
 resumen: "Dios está trabajando, aunque tú no lo veas."
 bloques:
   - tipo: versiculo

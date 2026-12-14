@@ -1,0 +1,38 @@
+{%- comment -%}
+Elige la plantilla de una entrada cuando en el panel está en «Automática».
+Si la entrada tiene una plantilla elegida a mano, se respeta siempre.
+Deja el código en la variable "p".
+{%- endcomment -%}
+{%- assign e = include.e -%}
+{%- assign p = e.plantilla -%}
+{%- if p == nil or p == "" or p == "auto" -%}
+  {%- assign foto = false -%}{%- if e.imagen and e.imagen != "" -%}{%- assign foto = true -%}{%- endif -%}
+  {%- assign nfotos = 0 -%}{%- if foto -%}{%- assign nfotos = 1 -%}{%- endif -%}
+  {%- for f in e.fotos -%}{%- if f and f != "" -%}{%- assign nfotos = nfotos | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  {%- assign pal = include.palabras | default: 0 -%}
+  {%- assign modo = site.data.ajustes.plantillas_modo | default: "rotacion" -%}
+  {%- if e.serie and e.serie != "" -%}{%- assign p = "E10" -%}
+  {%- elsif nfotos > 1 -%}{%- assign p = "E5" -%}
+  {%- elsif modo == "rotacion" and site.data.rotacion[e.tipo] -%}
+    {%- comment -%} Posición de esta entrada entre las de su tipo, de la más antigua a la más nueva. {%- endcomment -%}
+    {%- assign mismas = site.posts | where: "tipo", e.tipo | where_exp: "x", "x.ejemplo != true" | reverse -%}
+    {%- assign pos = 0 -%}{%- for x in mismas -%}{%- if x.url == e.url -%}{%- assign pos = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+    {%- assign posibles = "" | split: "" -%}
+    {%- for c in site.data.rotacion[e.tipo] -%}
+      {%- assign campo = site.data.rotacion.requiere[c] -%}
+      {%- if campo -%}{%- assign valor = e[campo] -%}{%- if valor and valor != "" and valor.size != 0 -%}{%- assign posibles = posibles | push: c -%}{%- endif -%}
+      {%- else -%}{%- assign posibles = posibles | push: c -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign k = pos | modulo: posibles.size -%}{%- assign p = posibles[k] -%}
+  {%- elsif e.tipo == "pensamiento" -%}{%- if foto -%}{%- assign p = "P2" -%}{%- else -%}{%- assign p = "P1" -%}{%- endif -%}
+  {%- elsif e.tipo == "testimonio" -%}{%- if e.antes and e.despues -%}{%- assign p = "T3" -%}{%- elsif e.saludo -%}{%- assign p = "T2" -%}{%- else -%}{%- assign p = "T1" -%}{%- endif -%}
+  {%- elsif e.tipo == "palabra" -%}{%- if e.puntos and e.puntos.size > 0 -%}{%- assign p = "W2" -%}{%- elsif e.preguntas and e.preguntas.size > 0 -%}{%- assign p = "E8" -%}{%- else -%}{%- assign p = "W1" -%}{%- endif -%}
+  {%- elsif e.tipo == "meditacion" -%}{%- if e.oracion and e.pregunta -%}{%- assign p = "M2" -%}{%- else -%}{%- assign p = "M1" -%}{%- endif -%}
+  {%- elsif foto -%}{%- assign p = "R2" -%}
+  {%- elsif pal > 1200 -%}{%- assign p = "E6" -%}
+  {%- else -%}{%- assign p = site.data.tipos[e.tipo].defecto | default: "R1" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- comment -%} Sin lo que necesita, la plantilla pasa a la más parecida. {%- endcomment -%}
+{%- if p == "E1" or p == "E9" -%}{%- unless e.imagen and e.imagen != "" -%}{%- if p == "E1" -%}{%- assign p = "E2" -%}{%- endif -%}{%- endunless -%}{%- endif -%}
+{%- if p == "E10" -%}{%- unless e.serie and e.serie != "" -%}{%- assign p = "E2" -%}{%- endunless -%}{%- endif -%}

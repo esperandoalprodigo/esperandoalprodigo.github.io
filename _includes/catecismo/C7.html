@@ -1,0 +1,13 @@
+<div class="v4"><div class="wrap pad"><div class="read mx">
+{% unless include.general %}<p class="crumbs"><a href="{{ '/catecismo/' | relative_url }}">Catecismo</a> / Por temas</p>{% endunless %}
+<p class="kicker">una pregunta por semana</p><h1>{% if include.general %}Catecismo{% else %}El catecismo por temas{% endif %}</h1>
+<p class="lede">El Catecismo de Spurgeon, agrupado por grandes temas para repasarlo en familia.</p>
+{% include catecismo/presentacion.html %}
+<div class="topics">{% for t in site.data.catecismo_temas.temas %}{%- assign pub = 0 -%}{%- for n in (t.desde..t.hasta) -%}{%- assign qx = semanas | where: "numero", n | first -%}{%- if qx -%}{%- assign pub = pub | plus: 1 -%}{%- endif -%}{%- endfor -%}
+<details class="topic"{% if forloop.first %} open{% endif %}><summary><span class="t-n">{{ t.tema }}</span><span class="t-r">preguntas {{ t.desde }} a {{ t.hasta }} · {{ pub }} publicadas</span></summary>
+<ol class="qlist">{%- for n in (t.desde..t.hasta) -%}{%- assign qx = semanas | where: "numero", n | first -%}
+<li{% unless qx %} class="off"{% endunless %}><span class="n">{{ n }}</span>{% if qx %}{%- assign qq = site.data.spurgeon | where: "numero", n | first -%}<a href="{{ qx.url | relative_url }}">{{ qq.pregunta }}</a>{% else %}<span class="soon">Próximamente</span>{% endif %}</li>
+{%- endfor -%}</ol></details>{% endfor %}</div>
+<p class="tag-note">La agrupación por temas es orientativa, para ayudar a repasar.</p>
+<p class="c-credito">Catecismo de Spurgeon · © Chapel Library</p>
+</div></div></div>

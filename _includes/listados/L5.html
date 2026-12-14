@@ -1,0 +1,2 @@
+{% include piezas/tarjeta.html e=lista.first feature=true %}
+{% if lista.size > 1 %}<ol class="rows mt">{% for c in lista offset:1 %}{% include piezas/fila.html e=c res=true %}{% endfor %}</ol>{% endif %}

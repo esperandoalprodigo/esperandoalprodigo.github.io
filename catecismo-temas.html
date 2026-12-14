@@ -1,0 +1,7 @@
+---
+layout: default
+title: El catecismo por temas
+permalink: /catecismo/temas/
+---
+{%- assign semanas = site.catecismo | where_exp: "d", "d.date <= site.time" | sort: "numero" -%}
+{% include catecismo/C7.html %}

@@ -1,0 +1,10 @@
+{%- assign dest = posts | where: "destacada", true -%}{%- if dest.size < 3 -%}{%- assign dest = posts -%}{%- endif -%}
+<div class="v4"><div class="wrap pad">
+<div class="i8-top">{% include portadas/h1.html %}<p class="i2-lema">{{ site.data.ajustes.lema }}</p></div>
+{% if posts.size > 0 %}
+<div class="slider i8" data-slider data-auto="7000"><div class="slides" tabindex="0" aria-label="Entradas destacadas">
+{% for d in dest limit:5 %}<article class="slide i8-s">{% include piezas/visual.html e=d eager=forloop.first %}<div class="i8-tx"><span class="lab">{{ site.data.tipos[d.tipo].nombre | downcase }}</span><h2><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h2>{% if d.resumen %}<p>{{ d.resumen }}</p>{% endif %}</div></article>{% endfor %}
+</div><div class="sl-ctrl"><button type="button" class="sl-btn" data-prev aria-label="Anterior">←</button><div class="dots" aria-hidden="true"></div><button type="button" class="sl-btn" data-next aria-label="Siguiente">→</button><button type="button" class="sl-btn" data-pause aria-label="Pausar el paso automático">❙❙</button></div></div>
+{% else %}{% include portadas/vacio.html %}{% endif %}
+{% include portadas/semana.html %}{% include portadas/sobre.html %}{% include portadas/ig.html %}
+</div></div>

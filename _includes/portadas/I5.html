@@ -1,0 +1,10 @@
+<div class="v4"><div class="wrap pad">
+<div class="i5-top">{% include portadas/h1.html %}{% include portadas/lema.html sm=true %}
+<nav class="chips" aria-label="Secciones">{% for x in site.data.tipos %}{% assign n = posts | where: "tipo", x[0] %}{% if n.size > 0 %}<a class="chip" href="#{{ x[0] }}">{{ x[1].plural }}</a>{% endif %}{% endfor %}{% if semanas.size > 0 %}<a class="chip" href="#catecismo-semana">Catecismo</a>{% endif %}</nav></div>
+{% if posts.size == 0 %}{% include portadas/vacio.html %}{% endif %}
+{% for x in site.data.tipos %}{% assign lc = posts | where: "tipo", x[0] %}{% if lc.size > 0 %}
+<section class="sec" id="{{ x[0] }}"><div class="sec-h"><h2>{{ x[1].plural }}</h2><a href="{{ x[1].url | relative_url }}">Ver todo en {{ x[1].plural }}</a></div>
+<div class="grid">{% for c in lc limit:3 %}{% include piezas/tarjeta.html e=c %}{% endfor %}</div></section>
+{% endif %}{% endfor %}
+<div id="catecismo-semana">{% include portadas/semana.html %}</div>{% include portadas/sobre.html %}{% include portadas/ig.html %}
+</div></div>

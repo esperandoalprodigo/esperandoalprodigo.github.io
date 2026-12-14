@@ -25,3 +25,18 @@ menu:
     enlace: /sobre-mi/
   - texto: Contacto
     enlace: /contacto/
+# Plantillas automáticas: rotacion (cada entrada de un tipo toma la siguiente plantilla de su lista, en _data/rotacion.yml)
+# o contenido (la web elige según tenga versículo, serie, etc.).
+plantillas_modo: rotacion
+# Diseños añadidos en la v18. "actual" deja la web como estaba.
+portada: actual
+foto_portada: ""
+listado_entradas: actual
+listado_pensamiento: actual
+listado_reflexion: actual
+listado_meditacion: actual
+listado_palabra: actual
+listado_testimonio: actual
+listado_archivo: actual
+catecismo_general: actual
+catecismo_explicaciones: true

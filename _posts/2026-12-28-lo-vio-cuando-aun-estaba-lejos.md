@@ -2,7 +2,7 @@
 title: Lo vio cuando aún estaba lejos
 date: 2026-12-28
 tipo: reflexion
-plantilla: R1
+plantilla: auto
 resumen: "Ahora hace falta que vea en ti el amor de Dios Padre."
 bloques:
   - tipo: versiculo

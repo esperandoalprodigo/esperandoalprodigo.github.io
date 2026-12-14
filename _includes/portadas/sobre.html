@@ -1,0 +1,3 @@
+{% if site.data.ajustes.mostrar_sobre_mi %}{%- assign sm = site.pages | where: "url", "/sobre-mi/" | first -%}
+<div class="sec"><div class="box about-t"><p class="kicker">sobre mí</p><h2>{{ sm.title }}</h2><p>{{ sm.resumen }}</p><a href="{{ '/sobre-mi/' | relative_url }}">Conóceme</a></div></div>
+{% endif %}

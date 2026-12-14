@@ -1,0 +1,11 @@
+{%- assign fref = site.time -%}{%- if posts.size > 0 -%}{%- assign fref = posts.first.date -%}{%- endif -%}{%- assign dd = fref | date: "%w" | plus: 0 -%}{%- assign dm = fref | date: "%-m" | minus: 1 -%}
+<div class="v4"><div class="wrap pad">
+<div class="mast"><span>{{ site.data.dias[dd] }}, {{ fref | date: "%-d" }} de {{ site.data.meses[dm] }} de {{ fref | date: "%Y" }}</span>{% include portadas/h1.html clase="m0" %}<span>{{ site.data.ajustes.lema_cita }}</span></div>
+{% if posts.size > 0 %}{%- assign d = posts.first -%}
+<div class="news"><article class="news-lead"><span class="lab">{{ site.data.tipos[d.tipo].nombre | downcase }}</span><h2 class="big"><a href="{{ d.url | relative_url }}">{{ d.title }}</a></h2>{% if d.resumen %}<p class="lede">{{ d.resumen }}</p>{% endif %}{% include piezas/visual.html e=d clase="news-ph" %}<p class="dato">{% include piezas/fecha.html d=d.date %}</p></article>
+<aside class="news-side" aria-label="Más entradas">{% for c in posts offset:1 limit:4 %}<div class="brief"><span class="lab">{{ site.data.tipos[c.tipo].nombre | downcase }}</span><h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>{% if c.resumen %}<p>{{ c.resumen | truncatewords: 18 }}</p>{% endif %}</div>{% endfor %}
+{% if site.data.ajustes.mostrar_catecismo and semanas.size > 0 %}{%- assign ult = semanas | last -%}{%- assign q = site.data.spurgeon | where: "numero", ult.numero | first -%}<div class="brief"><span class="lab">catecismo · pregunta {{ ult.numero }}</span><h3><a href="{{ ult.url | relative_url }}">{{ q.pregunta }}</a></h3></div>{% endif %}
+<p><a href="{{ '/entradas/' | relative_url }}">Ver todas las entradas</a></p></aside></div>
+{% else %}{% include portadas/vacio.html %}{% endif %}
+{% include portadas/sobre.html %}{% include portadas/ig.html %}
+</div></div>

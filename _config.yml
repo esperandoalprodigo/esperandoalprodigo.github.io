@@ -25,4 +25,4 @@ defaults:
     values: {layout: catecismo, plantilla: C1}
 author: Geoconda
 future: false
-exclude: [LEEME.md, README.md, Gemfile, Gemfile.lock, vendor, .pages.yml]
+exclude: [LEEME.md, README.md, Gemfile, Gemfile.lock, vendor, .pages.yml, _ejemplos]

@@ -2,7 +2,7 @@
 title: Respetar sin aprobar
 date: 2026-12-15
 tipo: reflexion
-plantilla: R1
+plantilla: auto
 resumen: "Esperando al pródigo es el nombre de mi blog, así que nos vamos a centrar en el que espera: el padre."
 bloques:
   - tipo: versiculo

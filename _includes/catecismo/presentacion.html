@@ -1,0 +1,10 @@
+{%- assign cp = site.data.catecismo_presentacion -%}
+{% if cp and cp.titulo %}
+<section class="c-presenta" aria-labelledby="c-presenta-t" id="para-padres">
+  <h2 id="c-presenta-t">{{ cp.titulo }}</h2>
+  {% if cp.intro %}<p>{{ cp.intro }}</p>{% endif %}
+  {% if cp.pasos and cp.pasos.size > 0 %}<h3>{{ cp.pasos_titulo | default: "Cómo usarlo" }}</h3>
+  <ol>{% for x in cp.pasos %}{% if x != "" %}<li>{{ x }}</li>{% endif %}{% endfor %}</ol>{% endif %}
+  {% if cp.cierre %}<p class="c-presenta-cierre">{{ cp.cierre }}</p>{% endif %}
+</section>
+{% endif %}

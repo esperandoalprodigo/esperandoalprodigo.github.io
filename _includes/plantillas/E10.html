@@ -1,0 +1,16 @@
+{%- assign partes = site.posts | where: "serie", page.serie | sort: "serie_parte" -%}
+{%- assign total = page.serie_total | default: 0 -%}{%- for x in partes -%}{%- if x.serie_parte > total -%}{%- assign total = x.serie_parte -%}{%- endif -%}{%- endfor -%}
+{%- assign ant = nil -%}{%- assign sig = nil -%}{%- assign pa = page.serie_parte | minus: 1 -%}{%- assign ps = page.serie_parte | plus: 1 -%}
+{%- for x in partes -%}{%- if x.serie_parte == pa -%}{%- assign ant = x -%}{%- endif -%}{%- if x.serie_parte == ps -%}{%- assign sig = x -%}{%- endif -%}{%- endfor -%}
+<div class="v4"><div class="wrap pad"><div class="read mx">
+{% include piezas/cab.html %}
+<nav class="steps" aria-label="Partes de la serie {{ page.serie }}"><p class="lab m0">serie · {{ page.serie | downcase }} · parte {{ page.serie_parte }} de {{ total }}</p><ol>
+{%- for n in (1..total) -%}{%- assign px = partes | where: "serie_parte", n | first -%}
+<li>{% if n == page.serie_parte %}<span class="on" aria-current="step">{{ n }}</span>{% elsif px %}<a href="{{ px.url | relative_url }}" title="{{ px.title }}">{{ n }}</a>{% else %}<span class="soon" title="Próximamente">{{ n }}</span>{% endif %}</li>
+{%- endfor -%}</ol></nav>
+{% if page.imagen and page.imagen != "" %}<img src="{{ page.imagen | relative_url }}" alt="{{ page.imagen_alt | default: '' | escape }}" class="e10-img">{% endif %}
+{% include piezas/verso.html %}
+{% include piezas/texto.html %}
+<div class="pager">{% if ant %}<a href="{{ ant.url | relative_url }}">← Parte {{ ant.serie_parte }}: {{ ant.title }}</a>{% else %}<span></span>{% endif %}{% if sig %}<a href="{{ sig.url | relative_url }}">Parte {{ sig.serie_parte }}: {{ sig.title }} →</a>{% elsif page.serie_parte < total %}<span class="tag-note">Parte {{ ps }}: próximamente</span>{% endif %}</div>
+{% include bloques.html %}
+</div></div></div>

@@ -1,0 +1,6 @@
+{% if site.data.ajustes.mostrar_catecismo and semanas.size > 0 %}{%- assign ult = semanas | last -%}{%- assign q = site.data.spurgeon | where: "numero", ult.numero | first -%}
+<div class="sec"><div class="weekly"><div class="qnum" aria-hidden="true">{{ ult.numero }}</div><div>
+<p class="kicker">catecismo de la semana · pregunta {{ ult.numero }}</p>
+<p class="q">{{ q.pregunta }}</p>
+<a class="btn" href="{{ ult.url | relative_url }}">Ver la pregunta</a></div></div></div>
+{% endif %}

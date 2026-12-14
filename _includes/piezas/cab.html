@@ -1,0 +1,6 @@
+{%- assign tp = site.data.tipos[page.tipo] -%}
+{% unless include.sinmigas %}<p class="crumbs"><a href="{{ '/entradas/' | relative_url }}">Entradas</a>{% if tp %} / <a href="{{ tp.url | relative_url }}">{{ tp.plural }}</a>{% endif %}</p>{% endunless %}
+{% unless include.sinlab %}<p class="lab">{{ include.lab | default: tp.nombre | downcase }}</p>{% endunless %}
+<h1{% if include.clase %} class="{{ include.clase }}"{% endif %}>{{ page.title }}</h1>
+{%- assign pal = content | strip_html | number_of_words -%}{%- assign mins = pal | divided_by: 200 | plus: 1 -%}
+{% unless include.sinmeta %}<p class="dato m0">{% include piezas/fecha.html d=page.date %}{% if pal > 120 %} · {{ mins }} min de lectura{% endif %}</p>{% endunless %}
