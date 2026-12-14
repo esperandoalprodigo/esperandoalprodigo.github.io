@@ -1,6 +1,19 @@
-# Web Esperando al Pródigo · v29.1 (15 de diciembre de 2026)
+# Web Esperando al Pródigo · v30 (15 de diciembre de 2026)
 
-Corrección urgente de la v29. Algunos móviles mostraban el bloque «Para pensar» con un «?» negro enorme porque seguían usando la hoja de estilos anterior guardada en el navegador. Ahora los estilos y scripts llevan un número de versión que cambia en cada publicación (?v=...), así que el navegador siempre descarga los nuevos. Además, el signo tiene un tamaño fijo en el propio HTML, de modo que nunca puede salir grande aunque falten los estilos.
+Sobre la v29.1 publicada. Recupera tres cambios elegidos el 7 de diciembre (v16 y v17) que nunca llegaron a la web publicada, y añade un sistema para que no vuelva a pasar.
+
+- **Menú del móvil en barra (opción B).** Barra de secciones que se desliza, sin el icono de las tres rayas.
+- **Pie centrado (opción A).** Fondo crema, símbolo, frase, enlaces legales, Instagram y ©.
+- **Índice lateral del catecismo con buscador (v16).** Busca por número o palabra y marca la pregunta actual; solo muestra las preguntas ya publicadas. En el móvil sale plegado («Buscar pregunta»). Anterior y siguiente siguen como en la v24, con el texto de cada pregunta.
+- **Registro de cambios aprobados.** _comprobaciones/cambios.yml apunta todo lo pedido y aprobado, con su fecha y cómo comprobarlo, y lo que está pendiente.
+- **Comprobación antes de publicar.** GitHub ejecuta _comprobaciones/comprobar.py después de construir la web. Si falta algún cambio aprobado, no publica y la web se queda con la última versión buena.
+- **Justificado.** Los párrafos evitan líneas muy cortas al final (text-wrap: pretty).
+
+**Regla de trabajo desde la v30.** Cada versión nueva parte de la que está publicada en GitHub, nunca de una copia antigua. Todo cambio pedido se apunta en el registro en el momento de pedirlo. Antes de entregar o subir una versión se ejecuta la comprobación.
+
+## v29.1 (15 de diciembre de 2026), publicada
+
+Estilos y scripts con número de versión (?v=...) para que ningún navegador mezcle una página nueva con estilos antiguos, y signo del bloque «Para pensar» con tamaño fijo en el HTML.
 
 # Web Esperando al Pródigo · v29 (15 de diciembre de 2026)
 

@@ -1,0 +1,21 @@
+{%- comment %} v30 · Índice lateral del catecismo con buscador (v16, elegido el 7 dic). Solo lista las preguntas ya publicadas. En el móvil sale plegado. {% endcomment -%}
+{%- assign hoy = site.time | date: "%s" | plus: 0 -%}
+{%- assign todas = site.catecismo | sort: "numero" -%}
+<aside class="cat-indice no-print" aria-label="Preguntas del catecismo">
+  <details class="cat-desplegar" open>
+    <summary><span>Buscar pregunta</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div class="cat-panel">
+      <label class="cat-buscar"><span class="visualmente-oculto">Buscar por número o palabra</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input type="search" placeholder="Número o palabra" autocomplete="off" data-cat-buscar>
+      </label>
+      <ol class="cat-lista" data-cat-lista>
+      {%- for d in todas -%}{%- assign ds = d.date | date: "%s" | plus: 0 -%}{%- if ds <= hoy -%}{%- assign dn = d.numero | plus: 0 -%}{%- assign dq = site.data.spurgeon | where: "numero", dn | first %}
+        <li data-texto="{{ dn }} {{ dq.pregunta | escape }}"><a href="{{ d.url | relative_url }}"{% if d.url == page.url %} aria-current="page"{% endif %}><span class="cat-n">{{ dn }}</span><span>{{ dq.pregunta }}</span></a></li>
+      {%- endif -%}{%- endfor %}
+      </ol>
+      <p class="cat-vacio" data-cat-vacio hidden>No hay ninguna pregunta con esa búsqueda.</p>
+    </div>
+  </details>
+</aside>
+<script src="{{ '/assets/catecismo.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

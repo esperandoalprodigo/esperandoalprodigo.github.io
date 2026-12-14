@@ -33,6 +33,12 @@ jobs:
         env:
           JEKYLL_ENV: production
           TZ: Europe/Madrid
+      - name: Comprobar que están todos los cambios aprobados
+        # Lee _comprobaciones/cambios.yml. Si falta algún cambio aprobado, para aquí y no publica:
+        # la web se queda con la última versión buena.
+        run: |
+          python3 -c 'import yaml' 2>/dev/null || python3 -m pip install --quiet --break-system-packages pyyaml
+          python3 _comprobaciones/comprobar.py
       - name: Reducir el peso de las fotos
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
