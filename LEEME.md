@@ -1,3 +1,7 @@
+# Web Esperando al Pródigo · v29.1 (15 de diciembre de 2026)
+
+Corrección urgente de la v29. Algunos móviles mostraban el bloque «Para pensar» con un «?» negro enorme porque seguían usando la hoja de estilos anterior guardada en el navegador. Ahora los estilos y scripts llevan un número de versión que cambia en cada publicación (?v=...), así que el navegador siempre descarga los nuevos. Además, el signo tiene un tamaño fijo en el propio HTML, de modo que nunca puede salir grande aunque falten los estilos.
+
 # Web Esperando al Pródigo · v29 (15 de diciembre de 2026)
 
 Igual que la v28. El bloque «Para pensar» (la pregunta de las entradas y los bloques de pregunta dentro del texto) usa el diseño aprobado en Instagram, la opción v5 B: el signo «?» dibujado con el trazo del arco y la llama como punto, grande y en rosa detrás del texto; la etiqueta «Para pensar», la pregunta en la letra de los títulos y la raya terracota. Sustituye al «?» escrito, que se había quedado en la web.
