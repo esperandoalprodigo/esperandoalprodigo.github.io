@@ -209,12 +209,20 @@ cambios:
 
   - id: pie-centrado
     fecha: 2026-12-07
-    pedido: Pie centrado y crema con símbolo, frase, enlaces legales e Instagram (opción A)
+    pedido: Pie centrado y crema con símbolo, frase y enlaces legales (opción A)
     version: v17, v30
     estado: aplicado
     comprobaciones:
       - contiene: {archivo: _site/index.html, texto: "pie-centro"}
       - contiene: {archivo: _site/index.html, texto: "pie-lema"}
+
+  - id: instagram-fuera-del-pie
+    fecha: 2026-12-15
+    pedido: Instagram no va en el pie porque ya está arriba (ya decidido en la v10, 28 nov)
+    version: v10, v31
+    estado: aplicado
+    comprobaciones:
+      - no_contiene: {patron: "_site/**/*.html", texto: "class=\"pie-ig\""}
 
   - id: indice-catecismo
     fecha: 2026-12-07

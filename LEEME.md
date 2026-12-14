@@ -1,3 +1,7 @@
+# Web Esperando al Pródigo · v31 (15 de diciembre de 2026)
+
+Igual que la v30, sin el icono de Instagram en el pie: Instagram ya está arriba en la web. Era una decisión de la v10 (28 de noviembre) que la v17 volvió a poner sin querer. Queda en el registro de cambios para que no vuelva.
+
 # Web Esperando al Pródigo · v30 (15 de diciembre de 2026)
 
 Sobre la v29.1 publicada. Recupera tres cambios elegidos el 7 de diciembre (v16 y v17) que nunca llegaron a la web publicada, y añade un sistema para que no vuelva a pasar.

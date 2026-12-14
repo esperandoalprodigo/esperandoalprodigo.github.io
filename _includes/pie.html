@@ -1,4 +1,4 @@
-{%- comment %} v30 · Pie opción A (elegida el 7 dic, v17): centrado, fondo crema, símbolo, frase, enlaces legales, Instagram y ©. {% endcomment -%}
+{%- comment %} v30 · Pie opción A (elegida el 7 dic, v17): centrado, fondo crema, símbolo, frase, enlaces legales y ©. Sin Instagram: ya está arriba (decisión de la v10, repetida el 15 dic). {% endcomment -%}
 <footer class="pie">
   <div class="envoltura pie-centro">
     <a class="pie-sim" href="{{ '/' | relative_url }}" aria-label="Esperando al Pródigo, inicio">{% include simbolo.html %}</a>
@@ -6,7 +6,6 @@
     <nav aria-label="Información">
       <ul><li><a href="{{ '/contacto/' | relative_url }}">Contacto</a></li><li><a href="{{ '/aviso-legal/' | relative_url }}">Aviso legal</a></li><li><a href="{{ '/privacidad/' | relative_url }}">Privacidad</a></li><li><a href="{{ '/cookies/' | relative_url }}">Cookies</a></li></ul>
     </nav>
-    {% if site.data.ajustes.mostrar_instagram and site.data.ajustes.instagram %}<a class="pie-ig" href="{{ site.data.ajustes.instagram }}" rel="noopener" aria-label="Instagram de Esperando al Pródigo">{% include instagram-glifo.html %}</a>{% endif %}
     <p class="pie-copy">© {{ 'now' | date: '%Y' }} Esperando al Pródigo</p>
   </div>
 </footer>
