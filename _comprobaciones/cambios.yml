@@ -140,7 +140,7 @@ cambios:
 
   - id: justificado
     fecha: 2026-12-14
-    pedido: Texto del cuerpo justificado
+    pedido: Texto del cuerpo justificado (en tableta y ordenador; en el móvil a la izquierda desde la v33, ver justificado-solo-ancho)
     version: v27
     estado: aplicado
     comprobaciones:
@@ -246,6 +246,14 @@ cambios:
     estado: aplicado
     hecho: 2026-12-15
     nota: Cambiada por Lizza desde la app del móvil. Está fuera de la web, así que no tiene comprobación automática.
+
+  - id: justificado-solo-ancho
+    fecha: 2026-12-15
+    pedido: En el móvil el texto justificado deja huecos grandes entre palabras; en móvil va a la izquierda y desde 600 px sigue justificado (opción B)
+    version: v33
+    estado: aplicado
+    comprobaciones:
+      - contiene: {archivo: _site/assets/estilo.css, texto: "Texto justificado solo donde la línea es ancha"}
 
   # Pendientes (pedidos, todavía sin hacer). No se comprueban hasta que se apliquen.
 

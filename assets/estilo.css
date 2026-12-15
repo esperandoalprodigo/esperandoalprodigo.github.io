@@ -617,3 +617,13 @@ body .entrada-v4 .v4 .pad,body article .v4 .pad{padding-bottom:clamp(8px,2vw,16p
   .menu ul{flex-wrap:wrap;justify-content:center;column-gap:28px;row-gap:0;max-width:300px;margin:0 auto;padding:0}
   .menu a{padding:8px 0 6px}
 }
+
+/* v33 · Texto justificado solo donde la línea es ancha (tableta y ordenador).
+   En el móvil la línea tiene unas 30 letras y el justificado abría huecos grandes entre palabras:
+   por debajo de 600 px el texto va alineado a la izquierda y sin partir palabras (elegido el 15 dic, opción B). */
+@media (max-width:599px){
+  :is(main :is(ol,ul):not([class])>li,.prosa p,.prosa li,.c-explica-txt p,.c-presenta p,.pasos li,.caja-rosa p,.versiculo p,.c-resp,.v4 .read p,.v4 .read li,.w1-texto,.cursiva):not(.ctr,.etiqueta,.ref,.c-presenta-cierre,.datos,.b-pregunta-et,.b-pregunta-t){text-align:left;-webkit-hyphens:manual;hyphens:manual}
+}
+/* v33 · Las dos cajas rosas de la portada van una al lado de la otra en tableta: ahí la línea también es estrecha,
+   así que su texto va a la izquierda hasta 1100 px. (:not(#z) solo sirve para que esta regla gane a la del justificado.) */
+@media (max-width:1100px){.caja-rosa p:not(.ctr,.etiqueta,.ref,.datos):not(#z){text-align:left;-webkit-hyphens:manual;hyphens:manual}}
