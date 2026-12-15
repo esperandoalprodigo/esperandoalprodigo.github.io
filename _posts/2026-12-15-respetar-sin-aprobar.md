@@ -29,6 +29,4 @@ Al compartir este pequeño texto, solo quiero animar a los padres que sufren por
 
 [[2]]
 
-Continuaremos en la próxima publicación.
-
 *Geoconda*

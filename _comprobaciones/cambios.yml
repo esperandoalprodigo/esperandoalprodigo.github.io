@@ -255,6 +255,32 @@ cambios:
     comprobaciones:
       - contiene: {archivo: _site/assets/estilo.css, texto: "Texto justificado solo donde la línea es ancha"}
 
+  - id: sin-continuaremos
+    fecha: 2026-12-15
+    pedido: Quitar «Continuaremos en la próxima publicación.» de la entrada
+    version: v34
+    estado: aplicado
+    comprobaciones:
+      - no_contiene: {patron: "_site/**/*.html", texto: "Continuaremos en la próxima publicación"}
+
+  - id: escribeme-al-correo
+    fecha: 2026-12-15
+    pedido: El botón «Escríbeme» del cuadro del final de cada entrada abre el correo directamente
+    version: v34
+    estado: aplicado
+    comprobaciones:
+      - contiene: {archivo: _site/entradas/respetar-sin-aprobar/index.html, texto: "href=\"mailto:esperandoalprodigo@gmail.com\">Escríbeme"}
+
+  - id: lunes-solo-portada
+    fecha: 2026-12-15
+    pedido: «Nueva entrada cada lunes» solo en la portada; fuera la frase «Nueva entrada cada lunes, aquí y en Instagram» del final de las entradas
+    version: v34
+    estado: aplicado
+    comprobaciones:
+      - no_contiene: {patron: "_site/**/*.html", texto: "aquí y en"}
+      - no_contiene: {patron: "_site/**/*.html", texto: "cierre-dia"}
+      - contiene: {archivo: _site/index.html, texto: "Nueva entrada cada"}
+
   # Pendientes (pedidos, todavía sin hacer). No se comprueban hasta que se apliquen.
 
   - id: facebook
