@@ -200,7 +200,7 @@ cambios:
 
   - id: menu-movil-barra
     fecha: 2026-12-07
-    pedido: Menú del móvil en barra de secciones deslizable, sin hamburguesa (opción B)
+    pedido: Menú del móvil en barra de secciones, sin hamburguesa (opción B); desde la v32 sin deslizar (ver menu-movil-cabe)
     version: v17, v30
     estado: aplicado
     comprobaciones:
@@ -231,6 +231,14 @@ cambios:
     estado: aplicado
     comprobaciones:
       - contiene: {archivo: _site/catecismo/pregunta-01/index.html, texto: "cat-lista"}
+
+  - id: menu-movil-cabe
+    fecha: 2026-12-15
+    pedido: En el móvil «Contacto» no cabe bien en la pantalla; las cinco secciones del menú tienen que verse enteras sin deslizar
+    version: v32
+    estado: aplicado
+    comprobaciones:
+      - contiene: {archivo: _site/assets/estilo.css, texto: "Menú del móvil sin deslizar"}
 
   # Pendientes (pedidos, todavía sin hacer). No se comprueban hasta que se apliquen.
 

@@ -605,3 +605,15 @@ body .entrada-v4 .v4 .pad,body article .v4 .pad{padding-bottom:clamp(8px,2vw,16p
 .menu-movil{display:none!important}
 .cat-cuerpo .c-fin,.cat-cuerpo .estrecho{margin-inline:0}
 @media (max-width:900px){.cat-cuerpo .c-fin,.cat-cuerpo .estrecho{margin-inline:auto}}
+
+/* v32 · Menú del móvil sin deslizar: las cinco secciones caben en la pantalla.
+   Desde 380 px van en una fila repartida de lado a lado; en pantallas más estrechas, en dos filas centradas (3 y 2).
+   La letra sigue en 16 px, sin degradado ni barra que esconda «Contacto». */
+@media (max-width:760px){
+  .menu{overflow:visible;mask-image:none;-webkit-mask-image:none}
+  .menu ul{justify-content:space-between;gap:12px;padding:0 12px;white-space:nowrap;max-width:440px;margin:0 auto}
+}
+@media (max-width:379px){
+  .menu ul{flex-wrap:wrap;justify-content:center;column-gap:28px;row-gap:0;max-width:300px;margin:0 auto;padding:0}
+  .menu a{padding:8px 0 6px}
+}
