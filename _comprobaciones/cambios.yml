@@ -240,6 +240,13 @@ cambios:
     comprobaciones:
       - contiene: {archivo: _site/assets/estilo.css, texto: "Menú del móvil sin deslizar"}
 
+  - id: foto-perfil-instagram
+    fecha: 2026-12-13
+    pedido: Foto de perfil de Instagram con el logo nuevo (vela entera)
+    estado: aplicado
+    hecho: 2026-12-15
+    nota: Cambiada por Lizza desde la app del móvil. Está fuera de la web, así que no tiene comprobación automática.
+
   # Pendientes (pedidos, todavía sin hacer). No se comprueban hasta que se apliquen.
 
   - id: facebook
@@ -247,12 +254,6 @@ cambios:
     pedido: Página de Facebook del blog desde la cuenta personal de Geoconda
     estado: pendiente
     nota: La cuenta de Geoconda está en recuperación de contraseña; los textos de la página ya están preparados.
-
-  - id: foto-perfil-instagram
-    fecha: 2026-12-13
-    pedido: Foto de perfil de Instagram con el logo nuevo (vela entera)
-    estado: pendiente
-    nota: Se cambia desde la app del móvil.
 
   - id: entradas-despues-9-enero
     fecha: 2026-12-14
