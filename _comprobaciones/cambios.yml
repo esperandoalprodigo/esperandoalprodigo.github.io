@@ -281,6 +281,15 @@ cambios:
       - no_contiene: {patron: "_site/**/*.html", texto: "cierre-dia"}
       - contiene: {archivo: _site/index.html, texto: "Nueva entrada cada"}
 
+  - id: reflexion-11-enero
+    fecha: 2026-12-19
+    pedido: 5.ª entrada de Geoconda, «El hijo que se quedó en casa» (Lucas 15:25-30), preparada para salir el lunes 11 de enero de 2027, con el texto literal de su PDF
+    version: v35
+    estado: aplicado
+    comprobaciones:
+      - fuente: {archivo: _posts/2027-01-11-el-hijo-que-se-quedo-en-casa.md, texto: "tendremos amor para los dos"}
+      - fuente: {archivo: _posts/2027-01-11-el-hijo-que-se-quedo-en-casa.md, texto: "date: '2027-01-11'"}
+
   # Pendientes (pedidos, todavía sin hacer). No se comprueban hasta que se apliquen.
 
   - id: facebook
@@ -293,4 +302,4 @@ cambios:
     fecha: 2026-12-14
     pedido: Entradas a partir del lunes 11 de enero de 2027
     estado: pendiente
-    nota: Hay entradas preparadas hasta el sábado 9 de enero. Hacen falta las reflexiones nuevas de Geoconda.
+    nota: La reflexión del lunes 11 de enero ya está (ver reflexion-11-enero). Faltan las entradas cortas del 14 al 16 de enero y las reflexiones desde el 18 de enero.
