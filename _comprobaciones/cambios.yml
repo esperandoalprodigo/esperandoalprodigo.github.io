@@ -290,6 +290,16 @@ cambios:
       - fuente: {archivo: _posts/2027-01-11-el-hijo-que-se-quedo-en-casa.md, texto: "tendremos amor para los dos"}
       - fuente: {archivo: _posts/2027-01-11-el-hijo-que-se-quedo-en-casa.md, texto: "date: '2027-01-11'"}
 
+  - id: cortas-14-16-enero
+    fecha: 2026-12-20
+    pedido: Entradas cortas de la 5.ª reflexión (pensamiento jueves 14, palabra viernes 15 y meditación sábado 16 de enero de 2027), con frases literales de Geoconda. Regla de Lizza («Siempre hazlo»), cada reflexión nueva lleva sus entradas cortas.
+    version: v36
+    estado: aplicado
+    comprobaciones:
+      - fuente: {archivo: _posts/2027-01-14-solo-le-corresponde-al-senor.md, texto: "solo le corresponde al Señor"}
+      - fuente: {archivo: _posts/2027-01-15-entonces-se-enojo.md, texto: "date: '2027-01-15'"}
+      - fuente: {archivo: _posts/2027-01-16-amor-para-los-dos.md, texto: "tendremos amor para los dos"}
+
   # Pendientes (pedidos, todavía sin hacer). No se comprueban hasta que se apliquen.
 
   - id: facebook
@@ -302,4 +312,4 @@ cambios:
     fecha: 2026-12-14
     pedido: Entradas a partir del lunes 11 de enero de 2027
     estado: pendiente
-    nota: La reflexión del lunes 11 de enero ya está (ver reflexion-11-enero). Faltan las entradas cortas del 14 al 16 de enero y las reflexiones desde el 18 de enero.
+    nota: La reflexión del lunes 11 de enero ya está (ver reflexion-11-enero). Las entradas cortas del 14 al 16 de enero ya están (ver cortas-14-16-enero). Faltan las reflexiones desde el 18 de enero.
