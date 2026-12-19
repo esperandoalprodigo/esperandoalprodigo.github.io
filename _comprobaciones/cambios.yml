@@ -300,6 +300,14 @@ cambios:
       - fuente: {archivo: _posts/2027-01-15-entonces-se-enojo.md, texto: "date: '2027-01-15'"}
       - fuente: {archivo: _posts/2027-01-16-amor-para-los-dos.md, texto: "tendremos amor para los dos"}
 
+  - id: para-pensar-16-enero
+    fecha: 2026-12-20
+    pedido: En la meditación del sábado 16 de enero, el bloque «Para pensar» lleva la pregunta «¿Estamos descuidando al hijo que está en casa?» (adaptada de la reflexión de Geoconda; Lizza eligió esta opción B frente a la frase literal). Es la misma pregunta que en Instagram.
+    version: v37
+    estado: aplicado
+    comprobaciones:
+      - fuente: {archivo: _posts/2027-01-16-amor-para-los-dos.md, texto: "pregunta: ¿Estamos descuidando al hijo que está en casa?"}
+
   # Pendientes (pedidos, todavía sin hacer). No se comprueban hasta que se apliquen.
 
   - id: facebook
